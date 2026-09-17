@@ -267,6 +267,16 @@
   }
   .photo-preview { width: 100%; border-radius: 14px; display: none; margin-top: 8px; }
 
+  /* ---------- 温度のふりかえり ---------- */
+  .temp-period { margin-bottom: 12px; }
+  .tp-head { font-weight: 700; font-size: .88rem; }
+  .tp-head span { font-weight: 400; }
+  .tp-stats { font-size: .85rem; margin: 3px 0 5px; }
+  svg.spark {
+    width: 100%; height: 56px; display: block;
+    background: var(--bg); border-radius: 10px;
+  }
+
   /* ---------- 生地の教科書 ---------- */
   details.qa {
     background: var(--card);
@@ -401,6 +411,7 @@
       まだGASのURLが設定されていません。index.html内の <b>GAS_URL</b> にデプロイURLを貼り付けてください。
     </div>
     <button class="btn-primary" onclick="openNewBatch()">＋ 新しい生地を仕込む</button>
+    <button class="btn-ghost" onclick="openTempView()">🌡 温度グラフを見る</button>
     <button class="btn-ghost" onclick="showView('guide')">📖 生地の教科書（Q&A・材料の効果）</button>
     <div class="section-title">育成中の生地</div>
     <div id="active-batches"><div class="loading">読み込み中…</div></div>
@@ -418,11 +429,31 @@
       </div>
       <div id="detail-track"></div>
     </div>
+    <div id="detail-temps"></div>
     <button class="btn-primary" onclick="openRecordForm()">＋ この生地に記録を追加</button>
     <div class="section-title">記録タイムライン</div>
     <div id="detail-records"></div>
   </div>
 
+
+  <!-- ============ 温度グラフ ============ -->
+  <div id="view-temp" class="view">
+    <button class="back-link" onclick="showView('home')">← 戻る</button>
+    <div class="card">
+      <div class="batch-name">🌡 温度グラフ</div>
+      <div class="num-row" style="margin-top:6px">
+        <div><label class="f-label">始まり</label><input type="datetime-local" id="tg-from"></div>
+        <div><label class="f-label">終わり</label><input type="datetime-local" id="tg-to"></div>
+      </div>
+      <div class="stage-select" style="margin-top:10px">
+        <button type="button" class="stage-pill" onclick="tempQuick(12)">直近12時間</button>
+        <button type="button" class="stage-pill" onclick="tempQuick(24)">直近24時間</button>
+        <button type="button" class="stage-pill" onclick="tempQuick(48)">直近48時間</button>
+      </div>
+      <button class="btn-primary" style="margin-top:12px" onclick="loadTempChart()">この期間のグラフを表示</button>
+    </div>
+    <div id="tg-out"></div>
+  </div>
 
   <!-- ============ 生地の教科書 ============ -->
   <div id="view-guide" class="view">
@@ -588,6 +619,14 @@ const SIZE_TARGETS = {
 
 // ▼▼▼ 配合の初期値：レシピを変えたらここを書き換え ▼▼▼
 // フォームを開くと自動で入っています（その日だけ変えた場合は画面で書き換えればOK）
+// ▼▼▼ 温度をふりかえる期間（工程と工程の間・使うセンサー）▼▼▼
+const TEMP_PERIODS = [
+  { label: 'ビガ発酵', from: 'ビガ仕込み', to: 'ビガ完成', sensors: ['ビガ置き場', '冷蔵庫'] },
+  { label: '塊のまま冷蔵保管', from: '本捏ね', to: '分割・丸め', sensors: ['冷蔵庫'] },
+  { label: '二次発酵', from: '分割・丸め', to: '焼成・結果', sensors: ['番重ラック'] }
+];
+// ▲▲▲ ここまで ▲▲▲
+
 // ▼▼▼ 担当者リスト：メンバーの入れ替えはここを書き換え ▼▼▼
 const STAFF_LIST = ['弥冨', '石橋', '秋山', '古武家'];
 // ▲▲▲ ここまで ▲▲▲
@@ -621,13 +660,13 @@ const STAGES = [
     temps: [['flourPizza','ピッツァ用粉 (g)'], ['water','水 (ml)'], ['salt','塩 (g)'], ['yeast','生イースト (g)'], ['koji','米麹パウダー (g)'], ['oil','オリーブオイル (g)'], ['roomTemp','室温 (℃)'], ['doughTemp','捏ね上げ温度 (℃)']],
     ferment: false, quality: false },
   { name: '分割・丸め', short: '分割', color: 'var(--st-divide)', colorHex: '#6E5A8E',
-    temps: [['doughWeight','総生地量 (g)'], ['ballWeight','玉重量 (g)'], ['balls','玉数 (個)']],
+    temps: [['dayNo','分割○日目'], ['ballWeight','玉重量 (g)'], ['balls','この日取った玉数 (個)'], ['doughWeight','残り生地量 (g)']],
     ferment: false, quality: false },
   { name: '二次発酵', short: '二次発酵', color: 'var(--st-rise)', colorHex: '#3E7A6B',
-    temps: [['roomTemp','室温 (℃)']],
+    temps: [['dayNo','分割○日目'], ['roomTemp','室温 (℃)']],
     ferment: true, quality: false },
   { name: '焼成・結果', short: '焼成', color: 'var(--st-bake)', colorHex: '#B4452F',
-    temps: [['ovenTop','窯上火 (℃)'], ['ovenBottom','窯下火 (℃)'], ['bakeSec','焼成時間 (秒)']],
+    temps: [['dayNo','分割○日目'], ['ovenTop','窯上火 (℃)'], ['ovenBottom','窯下火 (℃)'], ['bakeSec','焼成時間 (秒)']],
     ferment: false, quality: true }
 ];
 const FERMENT_LABELS = ['かなり不足', 'やや不足', 'ちょうど良い', 'やや過発酵', '過発酵'];
@@ -636,20 +675,22 @@ const TEMP_LABELS = {
   doughTemp: '捏ね上げ', yeast: '生イースト', balls: '玉数',
   flourPizza: 'ピッツァ用粉', flourYume: 'ゆめちから', water: '水', salt: '塩', koji: '米麹',
   doughWeight: '総生地量', ballWeight: '玉重量',
-  ovenTop: '窯上火', ovenBottom: '窯下火', bakeSec: '焼成時間', oil: 'オリーブオイル'
+  ovenTop: '窯上火', ovenBottom: '窯下火', bakeSec: '焼成時間', oil: 'オリーブオイル',
+  dayNo: '分割', balls: 'この日の玉数', doughWeight: '残り生地'
 };
 const TEMP_UNITS = {
   flourTemp: '℃', roomTemp: '℃', waterTemp: '℃',
   doughTemp: '℃', yeast: 'g', balls: '個',
   flourPizza: 'g', flourYume: 'g', water: 'ml', salt: 'g', koji: 'g',
   doughWeight: 'g', ballWeight: 'g',
-  ovenTop: '℃', ovenBottom: '℃', bakeSec: '秒', oil: 'g'
+  ovenTop: '℃', ovenBottom: '℃', bakeSec: '秒', oil: 'g',
+  dayNo: '日目'
 };
 // ↑↓ボタンの刻み幅：粉・生地・玉は10g、水・塩・イースト・麹は1g、温度は0.1℃
 const INPUT_STEPS = {
   flourPizza: 10, flourYume: 10, doughWeight: 10, ballWeight: 10, water: 10,
   salt: 1, yeast: 1, koji: 1, balls: 1,
-  ovenTop: 5, ovenBottom: 5, bakeSec: 5, oil: 1
+  ovenTop: 5, ovenBottom: 5, bakeSec: 5, oil: 1, dayNo: 1
 };
 function stepFor(key) { return INPUT_STEPS[key] !== undefined ? INPUT_STEPS[key] : 0.1; }
 
@@ -803,10 +844,12 @@ function renderDetail() {
     let html = '<div class="card record-card">';
     html += '<span class="rec-elapsed">仕込みから ' + elapsedText(b.start, r._time) + '</span>';
     html += '<span class="stage-chip" style="background:' + st.colorHex + '">' + esc(r.stage) + '</span>';
+    if (r.dayNo) html += '<span class="stage-chip" style="background:var(--ink-soft);margin-left:5px">分割' + r.dayNo + '日目</span>';
     html += '<span class="rec-time">' + fmtTime(r._time) + '</span>';
 
     const temps = [];
     for (const key of ['flourPizza', 'flourYume', 'water', 'salt', 'koji', 'yeast', 'doughWeight', 'ballWeight', 'flourTemp', 'roomTemp', 'waterTemp', 'doughTemp', 'oil', 'balls', 'ovenTop', 'ovenBottom', 'bakeSec']) {
+      if (key === 'dayNo') continue;
       if (r[key] !== '' && r[key] !== null && r[key] !== undefined) {
         temps.push('<div class="temp-item">' + TEMP_LABELS[key] + '　<b>' + r[key] + '</b>' + TEMP_UNITS[key] + '</div>');
       }
@@ -884,6 +927,249 @@ function renderDetail() {
     if (r.staff) html += '<div class="rec-staff">記録：' + esc(r.staff) + '</div>';
     return html + '</div>';
   }).join('') || '<div class="empty-note">まだ記録がありません</div>';
+
+  renderBatchTemps(b);
+}
+
+// ---------- 温度のふりかえり ----------
+let tempPanel = { batchId: null, fetchedAt: 0, log: null };
+
+async function renderBatchTemps(b) {
+  const wrap = document.getElementById('detail-temps');
+  if (!wrap) return;
+  if (typeof DEMO_MODE !== 'undefined' && DEMO_MODE) {
+    renderTempPanel(wrap, b, demoTempLog(b));
+    return;
+  }
+  if (GAS_URL.indexOf('http') !== 0) { wrap.innerHTML = ''; return; }
+  // 同じバッチなら5分間は取得済みのデータを使い回す
+  if (tempPanel.batchId === b.id && tempPanel.log && Date.now() - tempPanel.fetchedAt < 300000) {
+    renderTempPanel(wrap, b, tempPanel.log);
+    return;
+  }
+  if (tempPanel.batchId !== b.id) wrap.innerHTML = '<div class="card"><div class="muted">🌡 温度を読み込み中…</div></div>';
+  try {
+    const res = await fetch(GAS_URL + '?action=templog&from=' + encodeURIComponent(b.start.toISOString()) +
+      '&to=' + encodeURIComponent(new Date().toISOString()));
+    const json = await res.json();
+    tempPanel = { batchId: b.id, fetchedAt: Date.now(), log: json.log || [] };
+    renderTempPanel(wrap, b, tempPanel.log);
+  } catch (err) {
+    wrap.innerHTML = '';
+  }
+}
+
+function renderTempPanel(wrap, b, log) {
+  if (!log || !log.length) { wrap.innerHTML = ''; return; }
+  const pts = log.map(x => ({ t: new Date(x.t), name: x.name, temp: Number(x.temp) }))
+    .filter(x => !isNaN(x.temp));
+  let html = '';
+  for (const p of TEMP_PERIODS) {
+    const rFrom = b.records.find(r => r.stage === p.from);
+    if (!rFrom) continue;
+    const rTo = b.records.find(r => r.stage === p.to);
+    const t0 = rFrom._time, t1 = rTo ? rTo._time : new Date();
+    for (const sensor of p.sensors) {
+      const sel = pts.filter(x => x.name === sensor && x.t >= t0 && x.t <= t1);
+      if (sel.length < 2) continue;
+      const temps = sel.map(x => x.temp);
+      const avg = Math.round(temps.reduce((a, c) => a + c, 0) / temps.length * 10) / 10;
+      const mn = Math.round(Math.min.apply(null, temps) * 10) / 10;
+      const mx = Math.round(Math.max.apply(null, temps) * 10) / 10;
+      html += '<div class="temp-period">' +
+        '<div class="tp-head">' + esc(p.label) + ' <span class="muted">' + esc(sensor) + '・' + elapsedText(t0, t1) + (rTo ? '' : '（進行中）') + '</span></div>' +
+        '<div class="tp-stats">平均 <b>' + avg + '℃</b>　最低 ' + mn + '℃　最高 ' + mx + '℃　<span class="muted">振れ幅 ' + (Math.round((mx - mn) * 10) / 10) + '℃</span></div>' +
+        sparkline(sel) +
+        '<button type="button" class="btn-ghost" style="margin-top:6px;padding:8px;font-size:.82rem" ' +
+        'onclick="openTempView(new Date(\'' + t0.toISOString() + '\'), new Date(\'' + t1.toISOString() + '\'))">この期間の詳しいグラフを見る</button>' +
+        '</div>';
+    }
+  }
+  wrap.innerHTML = html
+    ? '<div class="card"><div class="section-title" style="margin-top:0">🌡 この生地が過ごした温度</div>' + html + '</div>'
+    : '';
+}
+
+// 折れ線グラフ（SVG）
+function sparkline(sel) {
+  const W = 320, H = 56, pad = 5;
+  const temps = sel.map(x => x.temp);
+  let mn = Math.min.apply(null, temps), mx = Math.max.apply(null, temps);
+  if (mx - mn < 1) { mn -= 0.5; mx += 0.5; }
+  const t0 = sel[0].t.getTime(), t1 = sel[sel.length - 1].t.getTime();
+  const span = Math.max(1, t1 - t0);
+  const d = sel.map((x, i) => {
+    const px = pad + (x.t.getTime() - t0) / span * (W - 2 * pad);
+    const py = H - pad - (x.temp - mn) / (mx - mn) * (H - 2 * pad);
+    return (i ? 'L' : 'M') + (Math.round(px * 10) / 10) + ' ' + (Math.round(py * 10) / 10);
+  }).join(' ');
+  return '<svg class="spark" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none">' +
+    '<path d="' + d + '" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linejoin="round"/></svg>';
+}
+
+// ---------- 温度グラフ画面 ----------
+const SENSOR_COLORS = { 'ビガ置き場': '#4F6B3A', '番重ラック': '#9C5B21', '冷蔵庫': '#3E7A6B' };
+let tempChart = { log: [], hidden: {}, from: null, to: null };
+
+function toLocalInput(d) {
+  const x = new Date(d.getTime());
+  x.setMinutes(x.getMinutes() - x.getTimezoneOffset());
+  return x.toISOString().slice(0, 16);
+}
+
+function openTempView(fromDate, toDate) {
+  showView('temp');
+  const f = fromDate || new Date(Date.now() - 24 * 3600000);
+  const t = toDate || new Date();
+  document.getElementById('tg-from').value = toLocalInput(f);
+  document.getElementById('tg-to').value = toLocalInput(t);
+  loadTempChart();
+}
+
+function tempQuick(h) {
+  const now = new Date();
+  document.getElementById('tg-from').value = toLocalInput(new Date(now.getTime() - h * 3600000));
+  document.getElementById('tg-to').value = toLocalInput(now);
+  loadTempChart();
+}
+
+async function loadTempChart() {
+  const out = document.getElementById('tg-out');
+  const fv = document.getElementById('tg-from').value;
+  const tv = document.getElementById('tg-to').value;
+  if (!fv || !tv) { toast('始まりと終わりを入れてください'); return; }
+  const from = new Date(fv), to = new Date(tv);
+  if (!(to > from)) { toast('終わりは始まりより後にしてください'); return; }
+  out.innerHTML = '<div class="card"><div class="muted">読み込み中…</div></div>';
+  let log = [];
+  if (typeof DEMO_MODE !== 'undefined' && DEMO_MODE) {
+    log = demoTempRange(from, to);
+  } else if (GAS_URL.indexOf('http') === 0) {
+    try {
+      const res = await fetch(GAS_URL + '?action=templog&from=' + encodeURIComponent(from.toISOString()) +
+        '&to=' + encodeURIComponent(to.toISOString()));
+      const json = await res.json();
+      log = json.log || [];
+    } catch (err) {
+      out.innerHTML = '<div class="empty-note">読み込みに失敗しました</div>';
+      return;
+    }
+  }
+  tempChart.log = log; tempChart.from = from; tempChart.to = to;
+  renderTempChart();
+}
+
+function toggleSensor(name) {
+  tempChart.hidden[name] = !tempChart.hidden[name];
+  renderTempChart();
+}
+
+function renderTempChart() {
+  const out = document.getElementById('tg-out');
+  const from = tempChart.from, to = tempChart.to;
+  if (!tempChart.log.length) {
+    out.innerHTML = '<div class="empty-note">この期間の記録がありません。<br>温度の自動記録は設定した時点から溜まり始めます。</div>';
+    return;
+  }
+  // センサーごとにまとめる
+  const series = {};
+  for (const x of tempChart.log) {
+    const v = Number(x.temp);
+    if (isNaN(v)) continue;
+    if (!series[x.name]) series[x.name] = [];
+    series[x.name].push({ t: new Date(x.t).getTime(), temp: v });
+  }
+  const allNames = Object.keys(series);
+  for (const n of allNames) series[n].sort((a, b) => a.t - b.t);
+  const shown = {};
+  for (const n of allNames) if (!tempChart.hidden[n]) shown[n] = series[n];
+
+  // 凡例（タップで表示/非表示）
+  let html = '<div class="card">';
+  html += '<div class="muted" style="font-size:.8rem">' + fmtTime(from) + ' 〜 ' + fmtTime(to) + '（' + elapsedText(from, to) + '）</div>';
+  html += '<div class="stage-select" style="margin:8px 0">' + allNames.map(n =>
+    '<button type="button" class="stage-pill' + (tempChart.hidden[n] ? '' : ' on') + '"' +
+    (tempChart.hidden[n] ? '' : ' style="background:' + (SENSOR_COLORS[n] || '#888') + '"') +
+    ' onclick="toggleSensor(\'' + n + '\')">' + esc(n) + '</button>'
+  ).join('') + '</div>';
+  html += tempChartSvg(shown, from.getTime(), to.getTime());
+  // 統計
+  html += '<div style="margin-top:12px">' + Object.keys(shown).map(n => {
+    const temps = shown[n].map(p => p.temp);
+    const avg = Math.round(temps.reduce((a, c) => a + c, 0) / temps.length * 10) / 10;
+    const mn = Math.round(Math.min.apply(null, temps) * 10) / 10;
+    const mx = Math.round(Math.max.apply(null, temps) * 10) / 10;
+    return '<div class="tp-stats"><b style="color:' + (SENSOR_COLORS[n] || '#888') + '">' + esc(n) + '</b>　' +
+      '平均 <b>' + avg + '℃</b>　最低 ' + mn + '℃　最高 ' + mx + '℃　<span class="muted">振れ幅 ' + (Math.round((mx - mn) * 10) / 10) + '℃</span></div>';
+  }).join('') + '</div></div>';
+  out.innerHTML = html;
+}
+
+// 目盛り付きの折れ線グラフ
+function tempChartSvg(series, t0, t1) {
+  const W = 360, H = 230, ml = 32, mr = 8, mt = 10, mb = 24;
+  const names = Object.keys(series);
+  if (!names.length) return '<div class="empty-note">表示するセンサーを選んでください</div>';
+  let mn = Infinity, mx = -Infinity;
+  for (const n of names) for (const p of series[n]) { if (p.temp < mn) mn = p.temp; if (p.temp > mx) mx = p.temp; }
+  if (!isFinite(mn)) return '';
+  mn = Math.floor(mn - 1); mx = Math.ceil(mx + 1);
+  const span = Math.max(1, t1 - t0);
+  const X = t => ml + (t - t0) / span * (W - ml - mr);
+  const Y = v => mt + (mx - v) / (mx - mn) * (H - mt - mb);
+  let g = '';
+  // 横の目盛り（温度）
+  for (let i = 0; i <= 4; i++) {
+    const v = mn + (mx - mn) * i / 4, y = Y(v);
+    g += '<line x1="' + ml + '" y1="' + y.toFixed(1) + '" x2="' + (W - mr) + '" y2="' + y.toFixed(1) + '" stroke="var(--line)" stroke-width="1"/>' +
+      '<text x="' + (ml - 5) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" font-size="9" fill="var(--ink-soft)">' + (Math.round(v * 10) / 10) + '</text>';
+  }
+  // 縦の目盛り（時刻）
+  const hours = span / 3600000;
+  const step = hours <= 6 ? 1 : hours <= 14 ? 2 : hours <= 30 ? 4 : hours <= 60 ? 8 : 12;
+  const d0 = new Date(t0); d0.setMinutes(0, 0, 0);
+  for (let t = d0.getTime(); t <= t1; t += step * 3600000) {
+    if (t < t0) continue;
+    const x = X(t), dt = new Date(t);
+    g += '<line x1="' + x.toFixed(1) + '" y1="' + mt + '" x2="' + x.toFixed(1) + '" y2="' + (H - mb) + '" stroke="var(--line)" stroke-width="0.5"/>' +
+      '<text x="' + x.toFixed(1) + '" y="' + (H - mb + 13) + '" text-anchor="middle" font-size="9" fill="var(--ink-soft)">' + dt.getHours() + '時</text>';
+  }
+  // 折れ線
+  for (const n of names) {
+    const d = series[n].map((p, i) => (i ? 'L' : 'M') + X(p.t).toFixed(1) + ' ' + Y(p.temp).toFixed(1)).join(' ');
+    g += '<path d="' + d + '" fill="none" stroke="' + (SENSOR_COLORS[n] || '#888') + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+  }
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;background:var(--card);border-radius:12px">' + g + '</svg>';
+}
+
+// デモ用：指定期間の温度データを作る
+function demoTempRange(from, to) {
+  const out = [];
+  const base = { 'ビガ置き場': 18, '番重ラック': 26, '冷蔵庫': 5 };
+  for (const name in base) {
+    for (let t = from.getTime(); t <= to.getTime(); t += 900000) {
+      const d = new Date(t);
+      const wave = Math.sin((d.getHours() + d.getMinutes() / 60 - 6) / 24 * Math.PI * 2) * (name === '冷蔵庫' ? 0.8 : 2.4);
+      out.push({ t: d.toISOString(), name: name, temp: Math.round((base[name] + wave) * 10) / 10 });
+    }
+  }
+  return out;
+}
+
+// デモ用の温度データ（本番では使いません）
+function demoTempLog(b) {
+  const out = [];
+  const end = Date.now();
+  const start = b.start.getTime();
+  const base = { 'ビガ置き場': 18, '番重ラック': 26, '冷蔵庫': 5 };
+  for (const name in base) {
+    for (let t = start; t <= end; t += 900000) {
+      const h = new Date(t).getHours();
+      const wave = Math.sin((h - 6) / 24 * Math.PI * 2) * (name === '冷蔵庫' ? 0.8 : 2.2);
+      out.push({ t: new Date(t).toISOString(), name: name, temp: Math.round((base[name] + wave) * 10) / 10 });
+    }
+  }
+  return out;
 }
 
 // ---------- フォーム ----------
@@ -958,16 +1244,25 @@ function renderStageFields() {
       const el = document.getElementById('fn-' + k);
       if (el && el.value === '') el.value = defs[k];
     }
+    // 分割○日目を本捏ね日から自動計算
+    if (['分割・丸め', '二次発酵', '焼成・結果'].indexOf(st.name) >= 0 && !formState.isNewBatch) {
+      const dEl = document.getElementById('fn-dayNo');
+      if (dEl && dEl.value === '') {
+        const n = currentDayNo(currentBatchId);
+        if (n > 0) dEl.value = n;
+      }
+    }
     if (st.name === '分割・丸め') {
-      // 配合の記録から総生地量を自動入力（手で書き換え可）
+      // 残り生地量＝総生地量−これまでに取った分
       const dwEl = document.getElementById('fn-doughWeight');
       if (dwEl && dwEl.value === '' && !formState.isNewBatch) {
-        const w = batchDoughWeight(currentBatchId);
-        if (w > 0) dwEl.value = w;
+        const total = batchDoughWeight(currentBatchId);
+        const usedG = usedBalls(currentBatchId) * (INGREDIENT_DEFAULTS['分割・丸め'].ballWeight || 190);
+        if (total > 0) dwEl.value = Math.max(0, Math.round(total - usedG));
       }
       tw.insertAdjacentHTML('beforeend',
         '<div class="muted" id="f-ball-calc" style="margin-top:8px;font-weight:700"></div>');
-      ['fn-doughWeight', 'fn-ballWeight'].forEach(id => {
+      ['fn-doughWeight', 'fn-ballWeight', 'fn-balls'].forEach(id => {
         const e = document.getElementById(id);
         if (e) e.addEventListener('input', updateBallCalc);
       });
@@ -1059,12 +1354,40 @@ function updateBallCalc() {
   const bw = bwEl ? parseFloat(bwEl.value) : NaN;
   if (dw > 0 && bw > 0) {
     const n = Math.floor(dw / bw);
-    const rem = Math.round((dw - n * bw) * 10) / 10;
-    if (ballsEl) ballsEl.value = n;
-    el.textContent = '🍕 ' + dw + 'g ÷ ' + bw + 'g ＝ ' + n + '玉（余り ' + rem + 'g）';
+    const taken = ballsEl && ballsEl.value !== '' ? parseFloat(ballsEl.value) : 0;
+    let txt = '🍕 残り ' + dw + 'g ＝ 最大 ' + n + '玉ぶん';
+    if (taken > 0) {
+      txt += '　→ この日 ' + taken + '玉（' + (taken * bw) + 'g）取ると、残り ' + Math.round(dw - taken * bw) + 'g・約' + Math.floor((dw - taken * bw) / bw) + '玉ぶん';
+    }
+    el.textContent = txt;
   } else {
-    el.textContent = '総生地量と玉重量を入れると玉数を自動計算します';
+    el.textContent = '残り生地量と玉重量を入れると、取れる玉数を計算します';
   }
+}
+
+// 本捏ねの日を1日目として、今日が何日目かを返す
+function currentDayNo(batchId) {
+  const b = getBatches().find(x => x.id === batchId);
+  if (!b) return 0;
+  const main = b.records.find(r => r.stage === '本捏ね');
+  if (!main) return 0;
+  const d0 = new Date(main._time); d0.setHours(0, 0, 0, 0);
+  const d1 = new Date(); d1.setHours(0, 0, 0, 0);
+  return Math.floor((d1 - d0) / 86400000) + 1;
+}
+
+// これまでに分割した玉数の合計
+function usedBalls(batchId) {
+  const b = getBatches().find(x => x.id === batchId);
+  if (!b) return 0;
+  let n = 0;
+  for (const r of b.records) {
+    if (r.stage === '分割・丸め') {
+      const v = parseFloat(r.balls);
+      if (!isNaN(v)) n += v;
+    }
+  }
+  return n;
 }
 
 // バッチのビガ仕込み記録から粉量と水量を取得
