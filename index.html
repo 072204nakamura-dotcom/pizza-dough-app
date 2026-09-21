@@ -267,6 +267,26 @@
   }
   .photo-preview { width: 100%; border-radius: 14px; display: none; margin-top: 8px; }
 
+  /* ---------- 使い方・ご意見箱 ---------- */
+  .helpbar { display: flex; gap: 8px; margin: 0 0 14px; }
+  .helpbar a, .helpbar button {
+    flex: 1; text-align: center; padding: 9px 4px;
+    background: var(--card); border: 1.5px solid var(--line); border-radius: 12px;
+    color: var(--ink); font-family: inherit; font-size: .85rem; font-weight: 700;
+    text-decoration: none; cursor: pointer;
+  }
+  .helpbar button { border-color: var(--primary); color: var(--primary-deep); }
+  #fb-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 90;
+    display: none; align-items: flex-end; justify-content: center;
+  }
+  #fb-overlay.open { display: flex; }
+  .fb-box {
+    background: var(--card); width: 100%; max-width: 560px;
+    border-radius: 18px 18px 0 0; padding: 18px 16px 28px;
+    max-height: 90vh; overflow: auto;
+  }
+
   /* ---------- 温度のふりかえり ---------- */
   .temp-period { margin-bottom: 12px; }
   .tp-head { font-weight: 700; font-size: .88rem; }
@@ -404,6 +424,11 @@
     </div>
     <button class="refresh-btn" onclick="loadData(true)">更新</button>
   </header>
+
+  <div class="helpbar">
+    <a href="manual.html" target="_blank" rel="noopener">❓ 使い方</a>
+    <button type="button" onclick="openFeedback()">💬 ご意見箱</button>
+  </div>
 
   <!-- ============ ホーム：バッチ一覧 ============ -->
   <div id="view-home" class="view active">
@@ -596,6 +621,28 @@
       <button type="button" class="m-btn" style="background:#4A453E;color:#fff" onclick="resetMeasure()">やり直す</button>
       <button type="button" class="m-btn" style="background:#4A453E;color:#fff" onclick="closeMeasure()">閉じる</button>
       <button type="button" class="m-btn" style="background:var(--primary);color:#fff" onclick="commitMeasure()">測定を確定</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ご意見箱 ============ -->
+<div id="fb-overlay" onclick="if(event.target===this)closeFeedback()">
+  <div class="fb-box">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div class="batch-name">💬 ご意見箱</div>
+      <button type="button" onclick="closeFeedback()" style="background:none;border:none;font-size:1.4rem;color:var(--ink-soft);cursor:pointer">✕</button>
+    </div>
+    <div class="muted" style="margin:6px 0 2px;line-height:1.7">使いにくいところ、分からないところ、「こうなれば便利」を送ってください。小さなことでも大歓迎です。</div>
+    <label class="f-label">お名前 <span class="opt">書かなくてもOK</span></label>
+    <div class="stage-select" id="fb-name-pills" style="margin-bottom:8px"></div>
+    <input type="text" id="fb-name" placeholder="書かなくてもOK">
+    <label class="f-label">種類</label>
+    <div class="stage-select" id="fb-kinds"></div>
+    <label class="f-label">内容</label>
+    <textarea id="fb-text" placeholder="例：分割の画面で残りの玉数が分かりにくい／温度グラフの見方が分からない"></textarea>
+    <div style="margin-top:14px">
+      <button type="button" class="btn-primary" onclick="sendFeedback()">送信する</button>
+      <button type="button" class="btn-ghost" onclick="closeFeedback()">キャンセル</button>
     </div>
   </div>
 </div>
@@ -1814,6 +1861,72 @@ function commitMeasure() {
   el.style.display = 'block';
   el.textContent = '📏 測定結果：' + sizes.join('・') + ' mm（保存時に記録されます）';
 }
+
+// ---------- ご意見箱（業務ダッシュボードに集約） ----------
+// 既に動いているご意見箱のGASに相乗り。届いた意見はダッシュボードに表示される
+const FEEDBACK_URL = 'https://script.google.com/macros/s/AKfycbxfIp_fyisYQyXsy_oOL4q1gMRk9KExHjgtZQBv_HvSJbvMukINH8f7pmy8wUX0cChO/exec';
+const FEEDBACK_APP_NAME = 'ピザ生地育成アプリ';
+const FB_KINDS = ['困っている', 'こうしてほしい', '不具合', 'その他'];
+let fbKind = FB_KINDS[0];
+
+function openFeedback() {
+  fbKind = FB_KINDS[0];
+  document.getElementById('fb-name').value = loadName();
+  document.getElementById('fb-text').value = '';
+  renderFbPills();
+  document.getElementById('fb-overlay').classList.add('open');
+}
+
+function closeFeedback() {
+  document.getElementById('fb-overlay').classList.remove('open');
+}
+
+function pickFbName(n) {
+  document.getElementById('fb-name').value = n;
+  renderFbPills();
+}
+
+function pickFbKind(k) {
+  fbKind = k;
+  renderFbPills();
+}
+
+function renderFbPills() {
+  const cur = document.getElementById('fb-name').value.trim();
+  document.getElementById('fb-name-pills').innerHTML = STAFF_LIST.map(n =>
+    '<button type="button" class="stage-pill' + (cur === n ? ' on' : '') + '"' +
+    (cur === n ? ' style="background:var(--primary)"' : '') +
+    ' onclick="pickFbName(\'' + n + '\')">' + n + '</button>').join('');
+  document.getElementById('fb-kinds').innerHTML = FB_KINDS.map(k =>
+    '<button type="button" class="stage-pill' + (fbKind === k ? ' on' : '') + '"' +
+    (fbKind === k ? ' style="background:var(--primary)"' : '') +
+    ' onclick="pickFbKind(\'' + k + '\')">' + k + '</button>').join('');
+}
+
+function sendFeedback() {
+  const text = document.getElementById('fb-text').value.trim();
+  if (!text) { toast('内容を書いてください'); return; }
+  const name = document.getElementById('fb-name').value.trim();
+  if (typeof DEMO_MODE !== 'undefined' && DEMO_MODE) {
+    closeFeedback();
+    toast('デモのため送信はしていません');
+    return;
+  }
+  try {
+    fetch(FEEDBACK_URL, {
+      method: 'POST', mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify({ action: 'save_feedback', data: { feedback: {
+        at: new Date().toLocaleString('ja-JP'),
+        app: FEEDBACK_APP_NAME, name: name, kind: fbKind, text: text
+      } } })
+    });
+  } catch (err) {}
+  closeFeedback();
+  toast('✅ 送信しました。ありがとうございます');
+}
+
+document.getElementById('fb-name').addEventListener('input', renderFbPills);
 
 // ---------- 起動 ----------
 loadData(false);
