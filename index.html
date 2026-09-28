@@ -267,6 +267,11 @@
   }
   .photo-preview { width: 100%; border-radius: 14px; display: none; margin-top: 8px; }
 
+  .divide-timer {
+    margin-top: 8px; font-size: .86rem; background: #EEF2E7;
+    border-radius: 10px; padding: 7px 11px; font-weight: 500;
+  }
+
   /* ---------- 使い方・ご意見箱 ---------- */
   .helpbar { display: flex; gap: 8px; margin: 0 0 14px; }
   .helpbar a, .helpbar button {
@@ -603,6 +608,7 @@
       <div style="margin-top:18px">
         <button class="btn-primary" id="f-save" onclick="saveRecord()">保存する</button>
         <button class="btn-ghost" onclick="cancelForm()">キャンセル</button>
+        <button type="button" class="btn-ghost" id="f-delete" style="display:none;border-color:var(--danger);color:var(--danger)" onclick="deleteRecord()">🗑 この記録を消す</button>
       </div>
     </div>
   </div>
@@ -849,6 +855,24 @@ function stageTrack(stagesDone) {
   return html + '</div>';
 }
 
+// 直近の分割記録（その日のぶんがまだ焼かれていないときだけ返す）
+function lastDivide(b) {
+  const divides = b.records.filter(r => r.stage === '分割・丸め');
+  if (!divides.length) return null;
+  const d = divides[divides.length - 1];
+  const baked = b.records.some(r =>
+    r.stage === '焼成・結果' && String(r.dayNo || '') === String(d.dayNo || ''));
+  return baked ? null : d;
+}
+
+// 「⏱ 分割2日目から 3時間20分」の表示を作る
+function divideTimerHtml(b, now) {
+  const d = lastDivide(b);
+  if (!d) return '';
+  return '<div class="divide-timer">⏱ ' + (d.dayNo ? '分割' + d.dayNo + '日目' : '分割') +
+    'から <b>' + elapsedText(d._time, now) + '</b>（' + fmtTime(d._time) + 'に分割）</div>';
+}
+
 function batchCard(b) {
   const now = new Date();
   const age = b.isDone
@@ -860,6 +884,7 @@ function batchCard(b) {
   return '<div class="card batch-card" onclick="openBatch(\'' + b.id + '\')">' +
     '<div class="batch-head"><div class="batch-name">' + esc(b.name) + '</div>' + age + '</div>' +
     stageTrack(b.stagesDone) +
+    divideTimerHtml(b, now) +
     '<div class="batch-foot">' + thumb +
     '<div class="batch-last">最終記録：' + esc(b.last.stage) + '（' + fmtTime(b.last._time) + '・' + esc(b.last.staff || '記名なし') + '）</div>' +
     '</div></div>';
@@ -883,7 +908,8 @@ function renderDetail() {
   document.getElementById('detail-name').textContent = b.name;
   document.getElementById('detail-age').textContent = b.isDone
     ? '焼成済み' : '発酵 ' + elapsedText(b.start, new Date());
-  document.getElementById('detail-track').innerHTML = stageTrack(b.stagesDone);
+  document.getElementById('detail-track').innerHTML =
+    stageTrack(b.stagesDone) + divideTimerHtml(b, new Date());
 
   const recs = [...b.records].reverse();
   document.getElementById('detail-records').innerHTML = recs.map(r => {
@@ -893,6 +919,15 @@ function renderDetail() {
     html += '<span class="stage-chip" style="background:' + st.colorHex + '">' + esc(r.stage) + '</span>';
     if (r.dayNo) html += '<span class="stage-chip" style="background:var(--ink-soft);margin-left:5px">分割' + r.dayNo + '日目</span>';
     html += '<span class="rec-time">' + fmtTime(r._time) + '</span>';
+
+    if (r.stage === '二次発酵' || r.stage === '焼成・結果') {
+      const dv = b.records.find(x =>
+        x.stage === '分割・丸め' && String(x.dayNo || '') === String(r.dayNo || ''));
+      if (dv && r._time > dv._time) {
+        html += '<div class="muted" style="font-size:.8rem;margin-top:2px">分割から ' +
+          elapsedText(dv._time, r._time) + '</div>';
+      }
+    }
 
     const temps = [];
     for (const key of ['flourPizza', 'flourYume', 'water', 'salt', 'koji', 'yeast', 'doughWeight', 'ballWeight', 'flourTemp', 'roomTemp', 'waterTemp', 'doughTemp', 'oil', 'balls', 'ovenTop', 'ovenBottom', 'bakeSec']) {
@@ -972,6 +1007,8 @@ function renderDetail() {
         '<img class="rec-photo" loading="lazy" src="' + thumbUrl(r.photoId, 800) + '" alt="生地の写真"></a>';
     }
     if (r.staff) html += '<div class="rec-staff">記録：' + esc(r.staff) + '</div>';
+    if (r.row) html += '<button type="button" class="btn-ghost" style="margin-top:8px;padding:8px;font-size:.82rem" ' +
+      'onclick="openEditForm(\'' + r.row + '\')">✏️ この記録を直す</button>';
     return html + '</div>';
   }).join('') || '<div class="empty-note">まだ記録がありません</div>';
 
@@ -1258,6 +1295,8 @@ function setupFormCommon() {
   formState.sizes = [];
   document.getElementById('f-measure-btn').style.display = 'none';
   document.getElementById('f-sizes').style.display = 'none';
+  document.getElementById('f-save').textContent = formState.editRow ? '直して保存' : '保存する';
+  document.getElementById('f-delete').style.display = formState.editRow ? 'block' : 'none';
   fetchSensorTemps();
   renderStagePills();
 }
@@ -1345,6 +1384,15 @@ function renderStageFields() {
           set('yeast', Math.max(1, Math.round(mn.yeast * k)));
           set('koji', Math.round(mn.koji * k));
         }
+      }
+    }
+    if (st.name === '二次発酵' && !formState.isNewBatch) {
+      const bb = getBatches().find(x => x.id === currentBatchId);
+      const dv = bb ? lastDivide(bb) : null;
+      if (dv) {
+        tw.insertAdjacentHTML('beforeend',
+          '<div class="divide-timer">⏱ ' + (dv.dayNo ? '分割' + dv.dayNo + '日目' : '分割') +
+          'から <b>' + elapsedText(dv._time, new Date()) + '</b>経過</div>');
       }
     }
     if (st.name === 'ビガ仕込み' || st.name === '本捏ね') {
@@ -1625,6 +1673,75 @@ document.getElementById('f-photo').addEventListener('change', function () {
   reader.readAsDataURL(file);
 });
 
+// ---------- 記録を直す ----------
+function openEditForm(row) {
+  const b = getBatches().find(x => x.id === currentBatchId);
+  if (!b) return;
+  const r = b.records.find(x => String(x.row) === String(row));
+  if (!r) { toast('記録が見つかりません'); return; }
+  const idx = STAGES.findIndex(s => s.name === r.stage);
+  const keep = r.sizes ? String(r.sizes).split(',').map(x => parseFloat(x)).filter(n => !isNaN(n)) : [];
+  formState = {
+    isNewBatch: false, editRow: row, stage: idx >= 0 ? idx : 0,
+    ferment: Number(r.ferment) || 0, quality: Number(r.quality) || 0,
+    photoData: '', sizes: []
+  };
+  document.getElementById('form-title').textContent = '✏️ 記録を直す';
+  document.getElementById('form-batchname-wrap').style.display = 'none';
+  setupFormCommon();
+
+  // 記録時刻
+  const d = new Date(r._time);
+  d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+  document.getElementById('f-time').value = d.toISOString().slice(0, 16);
+
+  // 数値欄を元の値で上書き（自動入力より優先）
+  const st = STAGES[formState.stage];
+  for (const pair of st.temps) {
+    const el = document.getElementById('fn-' + pair[0]);
+    if (el) {
+      const v = r[pair[0]];
+      el.value = (v === '' || v === null || v === undefined) ? '' : v;
+    }
+  }
+  document.getElementById('f-memo').value = r.memo || '';
+  document.getElementById('f-staff').value = r.staff || '';
+  renderStaffPills();
+  if (st.ferment) renderFermentButtons();
+  if (st.quality) renderStars();
+  if (keep.length) {
+    formState.sizes = keep;
+    const e = document.getElementById('f-sizes');
+    e.style.display = 'block';
+    e.textContent = '📏 測定結果：' + keep.join('・') + ' mm（測り直すと差し替わります）';
+  }
+  if (typeof updateHydration === 'function') updateHydration();
+  if (typeof updateBallCalc === 'function') updateBallCalc();
+  showView('form');
+}
+
+function deleteRecord() {
+  if (!formState.editRow) return;
+  if (!confirm('この記録を消します。元に戻せません。よろしいですか？')) return;
+  if (typeof DEMO_MODE !== 'undefined' && DEMO_MODE) {
+    allRecords = allRecords.filter(r => String(r.row) !== String(formState.editRow));
+    toast('デモ：この画面から消しました');
+    showView('detail');
+    renderHome(); renderDetail();
+    return;
+  }
+  try {
+    fetch(GAS_URL, {
+      method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify({ action: 'delete_record', row: formState.editRow })
+    });
+  } catch (err) {}
+  toast('消しました');
+  showView('detail');
+  setTimeout(() => loadData(false), 2500);
+  setTimeout(() => loadData(false), 6000);
+}
+
 function cancelForm() {
   showView(formState.isNewBatch ? 'home' : 'detail');
 }
@@ -1650,6 +1767,8 @@ async function saveRecord() {
   saveName(staff);
 
   const payload = {
+    action: formState.editRow ? 'update_record' : 'save_record',
+    row: formState.editRow || '',
     recordedAt: new Date(document.getElementById('f-time').value).toISOString(),
     batchId: batchId,
     batchName: batchName,
