@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>ピザ生地育成アプリ</title>
+<title>パン生地育成アプリ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
@@ -19,6 +19,9 @@
     --st-biga-mix: #7A8B5E;
     --st-biga-done: #B8862F;
     --st-main: #9C5B21;
+    --st-seed: #7A8B5E;
+    --st-first: #B8862F;
+    --st-shape: #8A6E4B;
     --st-divide: #6E5A8E;
     --st-rise: #3E7A6B;
     --st-bake: #B4452F;
@@ -417,14 +420,12 @@
 
   <header>
     <svg class="logo" viewBox="0 0 44 44" aria-hidden="true">
-      <ellipse cx="22" cy="26" rx="16" ry="12" fill="#EFE3C8" stroke="#B8862F" stroke-width="2"/>
-      <circle cx="16" cy="24" r="2.2" fill="#B8862F" opacity=".45"/>
-      <circle cx="25" cy="29" r="1.7" fill="#B8862F" opacity=".45"/>
-      <circle cx="28" cy="22" r="1.4" fill="#B8862F" opacity=".45"/>
+      <path d="M8 30 Q8 18 22 18 Q36 18 36 30 Q36 36 22 36 Q8 36 8 30 Z" fill="#EFE3C8" stroke="#B8862F" stroke-width="2"/>
+      <path d="M14 22 L18 32 M21 21 L25 32 M28 22 L31 31" fill="none" stroke="#B8862F" stroke-width="1.6" stroke-linecap="round" opacity=".5"/>
       <path d="M14 13 Q17 8 22 10 Q26 6 30 11" fill="none" stroke="#7A8B5E" stroke-width="2.4" stroke-linecap="round"/>
     </svg>
     <div>
-      <div class="app-title">ピザ生地育成アプリ</div>
+      <div class="app-title">パン生地育成アプリ</div>
       <div class="app-sub">みんなで生地を見守る記録ノート</div>
     </div>
     <button class="refresh-btn" onclick="loadData(true)">更新</button>
@@ -494,72 +495,92 @@
 
     <div class="section-title">🔧 困ったときのQ&A</div>
 
-    <details class="qa"><summary>焼き上がりが硬い①：バリバリ・クラッカーみたい</summary>
-      <div class="qa-body">水分が抜けている＝実際の焼き時間が延びているサイン。うちのカリーノでの対策：①上火を450〜480℃に上げる（下火460℃とのバランスを取り、上下同時に焼き上げる。底が焦げるなら下火430℃へ）②予熱は表示到達後もさらに待って計40分以上（表示はヒーター温度で、床石の芯はまだ冷えている）③連続焼きは1〜2枚ごとに床を1〜2分休ませ、ECOボタンは営業中OFF ④目標80〜90秒、時間ではなく焼き色で引き上げる。追い焼きが習慣になっていたら要注意。</div></details>
+    <details class="qa"><summary>膨らまない・窯伸びしない</summary>
+      <div class="qa-body">疑う順に3つ：①<b>発酵不足</b>（フィンガーテストで跡がすぐ戻る、一次発酵で2〜2.5倍になっていない）②<b>生イーストの力落ち</b>（開封から日が経つと2〜3割落ちる。冷蔵で約2週間で使い切り）③<b>捏ね不足</b>（生地を薄く伸ばして指が透けるまで＝グルテン膜ができるまで捏ねる）。冷蔵から出した生地をそのまま焼くのも原因。焼く前に室温に戻す。</div></details>
 
-    <details class="qa"><summary>焼き上がりが硬い②：ゴムっぽく噛み切れない</summary>
-      <div class="qa-body">グルテンが強すぎるか、発酵不足のサイン。対策は3つ：①ゆめちからを360g→240gに減らして比較 ②発酵の見極めを高さ測定＋フィンガーテストで ③冷蔵生地は焼く1〜2時間前に必ず室温へ（冷たいままだと窯伸びしません）。</div></details>
+    <details class="qa"><summary>焼き上がりが硬い・パサつく</summary>
+      <div class="qa-body">水分が抜けすぎています。①<b>焼きすぎ</b>が一番多い。スチコンは熱回りが速いので、設定より早く色がつく。時間ではなく焼き色で見る ②<b>スチームを入れる</b>（焼き始めの10〜20秒）。表面が乾く前に膨らみ切るので、中に水分が残る ③加水を5%上げる、または油脂（バター・オリーブオイル）を対粉3〜5%足すと、冷めてもしっとり。</div></details>
 
-    <details class="qa"><summary>耳（コルニチョーネ）を柔らかくしたい</summary>
-      <div class="qa-body">効く順に3つ：①伸ばすとき<b>外周2cmは絶対に触らず</b>、中心を押し広げてガスを耳に寄せる（耳を潰すとどんな配合でも硬くなる）②上火を10〜20℃上げて焼き時間を短く。上から一気に膨らませて水分を中に残す ③焼き上がりに耳へオリーブオイルを刷毛でひと塗り（箱に入れる直前）。配合で追うならオイルを72g（対粉3%）に。</div></details>
+    <details class="qa"><summary>生地がベタついて扱いにくい</summary>
+      <div class="qa-body">生地温が上がって緩んでいるか、加水が高すぎます。生地温を測って26℃を超えていたら冷蔵庫で15分締める。高加水のチャバタ・フォカッチャは<b>打ち粉より手水</b>（手を濡らす）のほうが扱いやすく、粉っぽくなりません。それでも辛ければ加水を5%下げて様子を見る。</div></details>
 
-    <details class="qa"><summary>生地が縮んで伸ばせない</summary>
-      <div class="qa-body">グルテンが張っている状態。10〜15分置くと緩んで伸ばせます。毎回縮むなら、玉出し後の休ませ時間を長くするか、ゆめちからの比率を下げてください。</div></details>
+    <details class="qa"><summary>過発酵のサイン</summary>
+      <div class="qa-body">ツンとした酸っぱい匂い・生地がダレて腰がない・指で押した跡が戻らない・表面に大きな気泡。焼くとボリュームが出ず、目が詰まって酸味が残ります。夏は仕込み水を冷やし、一次発酵を冷蔵に逃がすのが確実です。</div></details>
 
-    <details class="qa"><summary>膨らみが日によって違う</summary>
-      <div class="qa-body">一番の犯人は混ぜ上げ温度のブレ。仕込み水温は毎回「63−粉温−室温」で計算します（混ぜ上げ目標20〜21℃）。次に疑うのは生イーストの鮮度（開封から日が経つと発酵力が2〜3割落ちます）。温度と時間を記録して数字で比べるのがこのアプリの役目。</div></details>
-
-    <details class="qa"><summary>生地がベタつく</summary>
-      <div class="qa-body">生地温が上がって緩んでいるか、過発酵気味。生地温を測って25℃を超えていたら冷蔵庫で15分締めてから作業。打ち粉は最小限に（多いと硬さの原因になります）。</div></details>
-
-    <details class="qa"><summary>過発酵のサインは？</summary>
-      <div class="qa-body">ツンとしたアルコール臭・生地のダレ・押した跡が戻らない、の3つ。焼くと膨らまず、平らでカリカリになります。夏は「室温1時間→冷蔵18〜24時間」のルートで防ぎます。</div></details>
-
-    <details class="qa"><summary>発酵不足のサインは？</summary>
-      <div class="qa-body">フィンガーテストで跡がすぐ戻る・生地が重く詰まっている感じ。焼くと窯伸びせず、目の詰まった硬い耳になります。基準の高さになるまで待ちましょう。</div></details>
-
-    <details class="qa"><summary>ビガの完成はどう見極める？</summary>
-      <div class="qa-body">甘い発酵香＋割ると内部に細かい気泡、が合格サイン。時間の目安は16〜18時間（夏は室温1時間→冷蔵18〜24時間）。ツンとくる強いアルコール臭は行き過ぎです。ビガは保存する物ではなく「時間ぴったりで使う物」。</div></details>
-
-    <details class="qa"><summary>焼き色がつかない／つきすぎる</summary>
-      <div class="qa-body">つかない→窯の温度不足か、米麹の入れ忘れ（麹の糖が焼き色の素）。つきすぎる→この配合は麹の糖で色づきやすいので、焼き時間を10〜20秒短く。</div></details>
+    <details class="qa"><summary>発酵不足のサイン</summary>
+      <div class="qa-body">生地が重く締まっている・押した跡がすぐ戻る・体積が1.5倍程度まで。焼くと窯伸びせず、目が詰まって硬いパンになります。時間ではなく<b>体積とフィンガーテスト</b>で判断を。</div></details>
 
     <details class="qa"><summary>フィンガーテストのやり方</summary>
-      <div class="qa-body">指に粉をつけて生地の側面を軽く押す。跡が「ゆっくり半分戻る」＝ちょうど良い／「すぐ全部戻る」＝発酵不足／「戻らない」＝過発酵。高さ測定とセットで使うと確実です。</div></details>
+      <div class="qa-body">指に粉をつけて生地に第二関節まで差し込み、そっと抜く。穴が<b>そのまま残る</b>＝ちょうど良い／<b>すぐ塞がる</b>＝発酵不足、もう少し待つ／<b>生地全体がしぼむ</b>＝過発酵。二次発酵は側面を軽く押して、跡がゆっくり半分戻るくらいが目安。</div></details>
+
+    <details class="qa"><summary>捏ね上げ温度の合わせ方</summary>
+      <div class="qa-body">毎回この式で仕込み水の温度を決めます。<br><b>水温 ＝ 目標の捏ね上げ温度 × 3 −（粉温 ＋ 室温 ＋ 8）</b><br>最後の8はミキサーの摩擦で上がる分です。目標は食パン・バンズ27℃、ハード系24℃。例）目標27℃・粉28℃・室温30℃なら 81−66＝<b>15℃の水</b>。夏は氷水で作ります。捏ね上がったら必ず温度を測って記録を。</div></details>
+
+    <details class="qa"><summary>焼き色がつかない／つきすぎる</summary>
+      <div class="qa-body">つかない→砂糖・乳製品の入らないハード系は元々つきにくい。モルトを対粉0.3%入れると、デンプンが糖に変わって色と香りが出ます。庫内温度を10℃上げる手も。つきすぎる→砂糖やバターが多いリッチな生地は焦げやすいので、温度を10〜20℃下げて時間を長く。</div></details>
+
+    <details class="qa"><summary>食パンの腰が折れる（ケービング）</summary>
+      <div class="qa-body">焼き上がりに側面がへこむ現象。①<b>焼き不足</b>が主因。中心まで火が入っていないと骨格が固まらない。焼成時間を2〜3分延ばす ②焼けたら<b>すぐ型から出して</b>、10cmほどの高さから台に落として蒸気を抜く（ショックを与える）③二次発酵のし過ぎも原因になります。</div></details>
+
+    <details class="qa"><summary>クープが開かない（バゲット・カンパーニュ）</summary>
+      <div class="qa-body">①刃は<b>寝かせて浅く</b>（45度・深さ5mm）、一気に引く ②二次発酵のし過ぎだと生地に力が残らず開かない ③焼き始めの<b>スチームが足りない</b>と表面が先に乾いて開かない。スチコンなら投入直後に15〜20秒 ④庫内温度が低いと開きません。230〜240℃まで上げてから入れる。</div></details>
+
+    <details class="qa"><summary>スチコンで焼くときのコツ</summary>
+      <div class="qa-body">①<b>予熱は設定温度＋20℃</b>で。扉を開けた瞬間に下がるので、入れてから設定温度に戻す ②ハード系は投入直後にスチーム15〜20秒、その後は乾燥焼き ③食パン・リッチ系はスチーム不要（または5秒） ④天板の位置で焼き色が変わるので、同じ段で焼いて記録を揃える ⑤風が強いモードだと片側だけ色づくので、途中で天板の向きを変える。</div></details>
+
+    <details class="qa"><summary>気泡が大きすぎる／詰まっている</summary>
+      <div class="qa-body">大きすぎる→一次発酵で膨らみ過ぎ、またはガス抜き（パンチ）不足。分割・丸めでしっかりガスを抜く。詰まっている→加水不足か捏ねすぎ、発酵不足。チャバタのように大きな気泡が欲しいときは、丸めを弱く・優しく扱う。</div></details>
 
     <div class="section-title">🧺 材料の効果（増やすと？減らすと？）</div>
 
-    <div class="ing-card"><span class="ing-name">100%HOKKAIDOピッツァ用粉</span><span class="ing-amount">ビガ840g＋本捏ね1200g</span><br>
-      生地の骨格。ナポリピッツァ基準の強さ（推定W250〜310）で、長時間発酵に耐えつつ伸ばしやすい。
-      <div class="ing-updown">⬆ 比率を増やす→軽く・伸ばしやすく／⬇ 減らす→ゆめちからが増えてモチ・コシが強く</div></div>
+    <div class="ing-card"><span class="ing-name">ゆめちから（超強力粉）</span><span class="ing-amount">食パン・バンズの主役</span><br>
+      たんぱく質が多くグルテンが非常に強い。吸水も高く、ボリュームとモチっとした食感が出ます。
+      <div class="ing-updown">⬆ 比率を上げる→ボリューム・モチ感アップ／⬇ 下げる→軽く歯切れよく</div></div>
 
-    <div class="ing-card"><span class="ing-name">ゆめちから</span><span class="ing-amount">360g（超強力粉）</span><br>
-      コシ・モチ感・窯伸びの担当。強さはマニトバ級だが弾力が強く、入れすぎると縮み・ゴム化の原因に。
-      <div class="ing-updown">⬆ 480gまで→モチ感アップ・縮み注意／⬇ 240gまで→軽く伸ばしやすく</div></div>
+    <div class="ing-card"><span class="ing-name">100%HOKKAIDOピッツァ用粉（準強力）</span><span class="ing-amount">ハード系の主役</span><br>
+      ナポリ基準の中強力クラス。伸びと香りのバランスが良く、バゲット・カンパーニュ・チャバタ・フォカッチャに向きます。
+      <div class="ing-updown">⬆ 比率を上げる→歯切れよく軽い／⬇ 下げる（ゆめちから増）→ボリューム重視に</div></div>
 
-    <div class="ing-card"><span class="ing-name">水</span><span class="ing-amount">ビガ640＋本捏ね990ml・加水68%</span><br>
-      軽さと気泡の担当。仕込み水温は「63−粉温−室温」で計算するのが安定の鍵。
-      <div class="ing-updown">⬆ 加水を上げる→ふんわり軽く・ベタつき増／⬇ 下げる→扱いやすいが目が詰まる。10g単位で動かして仕上がり評価で比較</div></div>
+    <div class="ing-card"><span class="ing-name">全粒粉・ライ麦</span><span class="ing-amount">カンパーニュで対粉10%</span><br>
+      香りとコクが出ますが、グルテンを切るのでボリュームは落ちます。吸水が上がるので水も少し増やす。
+      <div class="ing-updown">⬆ 20%まで→風味が強く、どっしり／⬇ 減らす→軽く膨らむ</div></div>
 
-    <div class="ing-card"><span class="ing-name">塩</span><span class="ing-amount">52g・水込み1.3%（対粉2.2%）</span><br>
-      味付け＋グルテンを締める＋発酵のブレーキ、の3役。入れ忘れると生地がダレて味もぼやける。
-      <div class="ing-updown">⬆ 増やす→生地が締まり発酵ゆっくり／⬇ 減らす→緩めで発酵速く。見極めシビアに</div></div>
+    <div class="ing-card"><span class="ing-name">水（加水率）</span><span class="ing-amount">ハード系70〜82%・食パン70%前後</span><br>
+      多いほど気泡が大きく、みずみずしく、日持ちも良くなる代わりに扱いが難しくなります。<b>仕込み水の温度が発酵の安定を決めます</b>（上のQ&A参照）。
+      <div class="ing-updown">⬆ 5%上げる→しっとり・気泡大・ベタつく／⬇ 5%下げる→扱いやすいが目が詰まる</div></div>
 
-    <div class="ing-card"><span class="ing-name">生イースト</span><span class="ing-amount">ビガ12g＋本捏ね12g</span><br>
-      発酵の原動力。鮮度が命で、開封から日が経つと発酵力が2〜3割落ちて「日によって違う」の原因に。冷蔵で約2週間で使い切り。
-      <div class="ing-updown">⬆ 増やす→速く膨らむが風味浅い／⬇ 減らす→ゆっくり・風味深いが時間管理シビア</div></div>
+    <div class="ing-card"><span class="ing-name">塩</span><span class="ing-amount">対粉2%が基本</span><br>
+      味・グルテンの引き締め・発酵のブレーキの3役。入れ忘れると生地がダレて膨らみ過ぎ、味もぼやけます。
+      <div class="ing-updown">⬆ 2.2%→引き締まり発酵ゆっくり（夏向き）／⬇ 1.8%→緩めで発酵速い</div></div>
 
-    <div class="ing-card"><span class="ing-name">米麹パウダー</span><span class="ing-amount">12g</span><br>
-      酵素がデンプンを糖に変え、甘み・旨み・焼き色を良くする隠し味。<b>必ず本捏ねで入れる</b>（ビガに入れると16時間の酵素作用でグルテンが分解され、生地が不安定になる）。
-      <div class="ing-updown">効果：甘み・旨み・焼き色⬆／二次発酵がやや速まるので見極め注意</div></div>
+    <div class="ing-card"><span class="ing-name">生イースト</span><span class="ing-amount">ストレート2〜3%・オーバーナイト0.6〜1%</span><br>
+      発酵の原動力。ドライイーストの約3倍量。鮮度が命で、冷蔵で約2週間で使い切り。<b>長時間発酵ほど量を減らす</b>のが鉄則です。
+      <div class="ing-updown">⬆ 増やす→速いが風味が浅い／⬇ 減らす→ゆっくり・小麦の甘みが出る</div></div>
 
-    <div class="ing-card"><span class="ing-name">オリーブオイル</span><span class="ing-amount">60g・対粉2.5%</span><br>
-      保水して冷めても柔らかく、生地の老化を遅らせる。網への張り付きも軽くなる。<b>必ず最後に</b>（塩を入れてなめらかになってから2回に分けて）加える。最初に入れると油が粉をコーティングしてグルテンがつながりにくい。
-      <div class="ing-updown">⬆ 72g（対粉3%）まで→耳がさらにしっとり／⬇ 減らす→焼きたての軽さは増すが冷めると硬くなりやすい</div></div>
+    <div class="ing-card"><span class="ing-name">砂糖</span><span class="ing-amount">食パン6%・バンズ8%</span><br>
+      甘みだけでなく、イーストの栄養・焼き色・保水（しっとり）の役目。
+      <div class="ing-updown">⬆ 10%超→発酵が逆に遅くなる（耐糖性イーストが必要）／⬇ 減らす→小麦の味が立つが色づきにくい</div></div>
 
-    <div class="ing-card"><span class="ing-name">ビガ（前発酵）そのもの</span><span class="ing-amount">粉の50%を前日仕込み</span><br>
-      風味の深み・窯伸び・軽い食感・消化の良さの源。鉄則は3つ：捏ねない（そぼろ状で止める）・密閉しない（酸素も必要）・時間ぴったりで使う。
-    </div>
+    <div class="ing-card"><span class="ing-name">バター・油脂</span><span class="ing-amount">食パン5%・バンズ8%</span><br>
+      口溶け・しっとり感・老化を遅らせる。<b>グルテンができてから最後に入れる</b>（最初に入れると粉を油が包んでつながりにくい）。
+      <div class="ing-updown">⬆ 増やす→柔らかくリッチ、ボリュームは落ちる／⬇ 減らす→歯切れよく素朴に</div></div>
+
+    <div class="ing-card"><span class="ing-name">牛乳</span><span class="ing-amount">水の一部と置き換え</span><br>
+      風味とコク、焼き色が良くなります。水分として加水率に数えます（アプリも水＋牛乳で計算）。
+      <div class="ing-updown">⬆ 増やす→コクと色づき／⬇ 減らす→軽い味に</div></div>
+
+    <div class="ing-card"><span class="ing-name">卵</span><span class="ing-amount">バンズ・ロールパンで5%</span><br>
+      色・風味・ふんわり感。水分も含むので、入れたぶん水を少し減らします。
+      <div class="ing-updown">⬆ 増やす→リッチでふんわり／⬇ 減らす→さっぱり、日持ちは落ちる</div></div>
+
+    <div class="ing-card"><span class="ing-name">モルト</span><span class="ing-amount">ハード系で対粉0.3%</span><br>
+      デンプンを糖に変える酵素。砂糖を入れないハード系で、<b>焼き色と香り・発酵の助け</b>になります。入れすぎると生地がダレます。
+      <div class="ing-updown">⬆ 0.5%まで→色濃く／⬇ 抜く→色が薄く、素朴な味</div></div>
+
+    <div class="ing-card"><span class="ing-name">種（中種・ポーリッシュ）</span><span class="ing-amount">粉の20〜30%を前日に</span><br>
+      前日に粉の一部＋同量の水＋ごく少量のイーストを混ぜて発酵させたもの。風味の深み・窯伸び・日持ちが良くなります。<b>種に使った粉と水は、本捏ねの分量から引いて</b>ください（アプリも合算して加水率を出します）。
+      <div class="ing-updown">⬆ 比率を上げる→風味が強く、生地は緩む／⬇ 下げる→素直な味・扱いやすい</div></div>
+
   </div>
 
   <!-- ============ 記録フォーム ============ -->
@@ -569,8 +590,12 @@
       <div class="batch-name" id="form-title">記録を追加</div>
 
       <div id="form-batchname-wrap">
+        <label class="f-label">パンの種類</label>
+        <div class="stage-select" id="f-types"></div>
+        <label class="f-label">製法</label>
+        <div class="stage-select" id="f-methods"></div>
         <label class="f-label">バッチ名</label>
-        <input type="text" id="f-batchname" placeholder="例：9/6 仕込み">
+        <input type="text" id="f-batchname" placeholder="例：12/8 食パン">
       </div>
 
       <label class="f-label">工程</label>
@@ -602,7 +627,7 @@
       <div class="muted" id="f-sizes" style="display:none;margin-top:6px;font-weight:700"></div>
 
       <label class="f-label">メモ <span class="opt">気泡・香り・手ざわりなど</span></label>
-      <textarea id="f-memo" placeholder="例：気泡細かい、香り甘め、少しベタつく"></textarea>
+      <textarea id="f-memo" placeholder="例：生地の張りよし、2.5倍に膨らんだ、少しベタつく"></textarea>
 
       <label class="f-label">担当者 <span class="opt">タップで選択</span></label>
       <div class="stage-select" id="f-staff-pills" style="margin-bottom:8px"></div>
@@ -648,7 +673,7 @@
     <label class="f-label">種類</label>
     <div class="stage-select" id="fb-kinds"></div>
     <label class="f-label">内容</label>
-    <textarea id="fb-text" placeholder="例：分割の画面で残りの玉数が分かりにくい／温度グラフの見方が分からない"></textarea>
+    <textarea id="fb-text" placeholder="例：分割の画面で個数が分かりにくい／温度グラフの見方が分からない"></textarea>
     <div style="margin-top:14px">
       <button type="button" class="btn-primary" onclick="sendFeedback()">送信する</button>
       <button type="button" class="btn-ghost" onclick="closeFeedback()">キャンセル</button>
@@ -669,7 +694,7 @@ const DEMO_MODE = true;
 // 例：二次発酵の高さ基準を40〜48mmにする → '二次発酵': [40, 48]
 // [] のままなら判定は表示されません
 const SIZE_TARGETS = {
-  'ビガ完成': [],
+  '一次発酵': [],
   '二次発酵': [40, 48]
 };
 // ▲▲▲ ここまで ▲▲▲
@@ -677,9 +702,9 @@ const SIZE_TARGETS = {
 // ▼▼▼ 配合の初期値：レシピを変えたらここを書き換え ▼▼▼
 // ▼▼▼ 温度をふりかえる期間（工程と工程の間・使うセンサー）▼▼▼
 const TEMP_PERIODS = [
-  { label: 'ビガ発酵', from: 'ビガ仕込み', to: 'ビガ完成', sensors: ['ビガ置き場', '冷蔵庫'] },
-  { label: '塊のまま冷蔵保管', from: '本捏ね', to: '分割・丸め', sensors: ['冷蔵庫'] },
-  { label: '二次発酵', from: '分割・丸め', to: '焼成・結果', sensors: ['番重ラック'] }
+  { label: '種の発酵', from: '種仕込み', to: '本捏ね', sensors: ['ビガ置き場', '冷蔵庫'] },
+  { label: '一次発酵', from: '本捏ね', to: '分割・丸め', sensors: ['ビガ置き場', '冷蔵庫'] },
+  { label: '成形〜二次発酵', from: '分割・丸め', to: '焼成・結果', sensors: ['番重ラック'] }
 ];
 // ▲▲▲ ここまで ▲▲▲
 
@@ -689,64 +714,115 @@ const STAFF_LIST = ['弥冨', '石橋', '秋山', '古武家'];
 
 // ▼▼▼ 工程ごとに室温へ自動入力するセンサー名（SwitchBotの設置名と一致させる）▼▼▼
 const STAGE_SENSOR = {
-  'ビガ仕込み': 'ビガ置き場',
-  'ビガ完成': 'ビガ置き場',
-  '本捏ね': '番重ラック',
+  '種仕込み': 'ビガ置き場',
+  '本捏ね': 'ビガ置き場',
+  '一次発酵': 'ビガ置き場',
+  '分割・丸め': '番重ラック',
+  '成形': '番重ラック',
   '二次発酵': '番重ラック'
 };
+// センサーの表示名（SwitchBot側の名前は変えずに、画面の呼び名だけ変える）
+const SENSOR_LABELS = { 'ビガ置き場': '発酵置き場' };
+function sensorLabel(n) { return SENSOR_LABELS[n] || n; }
 // ▲▲▲ ここまで ▲▲▲
 
-const INGREDIENT_DEFAULTS = {
-  'ビガ仕込み': { flourPizza: 840, flourYume: 360, water: 640, yeast: 12 },
-  '本捏ね': { flourPizza: 1200, water: 990, salt: 52, yeast: 12, koji: 12, oil: 60 },
-  '分割・丸め': { ballWeight: 190 },
-  '焼成・結果': { ovenTop: 395, ovenBottom: 460, bakeSec: 80 }
+// ▼▼▼ パンの種類ごとの配合：レシピを変えたらここを書き換え ▼▼▼
+// fields  = 本捏ねで入力する材料欄（上から順に並びます）
+// defaults= 標準の仕込み量（粉1000g基準）／piece = 1個の分割重量／bake = 焼成の目安
+const BREAD_TYPES = {
+  '食パン': {
+    fields: [['flourStrong','ゆめちから (g)'], ['water','水 (ml)'], ['milk','牛乳 (ml)'], ['sugar','砂糖 (g)'], ['salt','塩 (g)'], ['yeast','生イースト (g)'], ['butter','バター (g)']],
+    defaults: { flourStrong: 1000, water: 620, milk: 100, sugar: 60, salt: 18, yeast: 25, butter: 50 },
+    piece: 450, method: 'ストレート法',
+    bake: { ovenTemp: 180, steamSec: 0, bakeMin: 28 }
+  },
+  'バゲット': {
+    fields: [['flourStrong','ピッツァ用粉 (g)'], ['water','水 (ml)'], ['salt','塩 (g)'], ['yeast','生イースト (g)'], ['malt','モルト (g)']],
+    defaults: { flourStrong: 1000, water: 720, salt: 20, yeast: 6, malt: 3 },
+    piece: 350, method: 'オーバーナイト',
+    bake: { ovenTemp: 240, steamSec: 15, bakeMin: 22 }
+  },
+  'カンパーニュ': {
+    fields: [['flourStrong','ピッツァ用粉 (g)'], ['flourSub','全粒粉・ライ麦 (g)'], ['water','水 (ml)'], ['salt','塩 (g)'], ['yeast','生イースト (g)']],
+    defaults: { flourStrong: 900, flourSub: 100, water: 760, salt: 20, yeast: 6 },
+    piece: 500, method: 'オーバーナイト',
+    bake: { ovenTemp: 230, steamSec: 20, bakeMin: 30 }
+  },
+  'フォカッチャ': {
+    fields: [['flourStrong','ピッツァ用粉 (g)'], ['water','水 (ml)'], ['salt','塩 (g)'], ['yeast','生イースト (g)'], ['oil','オリーブオイル (g)']],
+    defaults: { flourStrong: 1000, water: 780, salt: 20, yeast: 10, oil: 60 },
+    piece: 600, method: 'オーバーナイト',
+    bake: { ovenTemp: 220, steamSec: 0, bakeMin: 16 }
+  },
+  'チャバタ': {
+    fields: [['flourStrong','ピッツァ用粉 (g)'], ['water','水 (ml)'], ['salt','塩 (g)'], ['yeast','生イースト (g)'], ['oil','オリーブオイル (g)']],
+    defaults: { flourStrong: 1000, water: 820, salt: 20, yeast: 8, oil: 20 },
+    piece: 120, method: 'オーバーナイト',
+    bake: { ovenTemp: 230, steamSec: 15, bakeMin: 18 }
+  },
+  'バンズ・ロールパン': {
+    fields: [['flourStrong','ゆめちから (g)'], ['water','水 (ml)'], ['milk','牛乳 (ml)'], ['sugar','砂糖 (g)'], ['salt','塩 (g)'], ['yeast','生イースト (g)'], ['butter','バター (g)'], ['egg','卵 (g)']],
+    defaults: { flourStrong: 1000, water: 480, milk: 150, sugar: 80, salt: 18, yeast: 30, butter: 80, egg: 50 },
+    piece: 60, method: 'ストレート法',
+    bake: { ovenTemp: 190, steamSec: 5, bakeMin: 12 }
+  }
 };
+const METHODS = ['ストレート法', 'オーバーナイト', '中種・ポーリッシュ'];
 // ▲▲▲ ここまで ▲▲▲
 
 // ---------- 工程の定義 ----------
 const STAGES = [
-  { name: 'ビガ仕込み', short: '仕込み', color: 'var(--st-biga-mix)', colorHex: '#7A8B5E',
-    temps: [['flourPizza','ピッツァ用粉 (g)'], ['flourYume','ゆめちから (g)'], ['water','冷水 (ml)'], ['yeast','生イースト (g)'], ['flourTemp','粉温 (℃)'], ['roomTemp','室温 (℃)'], ['waterTemp','水温 (℃)'], ['doughTemp','混ぜ上げ温度 (℃)']],
+  { name: '種仕込み', short: '種', color: 'var(--st-seed)', colorHex: '#7A8B5E',
+    temps: [['flourStrong','粉 (g)'], ['water','水 (ml)'], ['yeast','生イースト (g)'], ['roomTemp','室温 (℃)'], ['doughTemp','混ぜ上げ温度 (℃)']],
     ferment: false, quality: false },
-  { name: 'ビガ完成', short: 'ビガ完成', color: 'var(--st-biga-done)', colorHex: '#B8862F',
-    temps: [['roomTemp','室温 (℃)']],
-    ferment: true, quality: false },
   { name: '本捏ね', short: '本捏ね', color: 'var(--st-main)', colorHex: '#9C5B21',
-    temps: [['flourPizza','ピッツァ用粉 (g)'], ['water','水 (ml)'], ['salt','塩 (g)'], ['yeast','生イースト (g)'], ['koji','米麹パウダー (g)'], ['oil','オリーブオイル (g)'], ['roomTemp','室温 (℃)'], ['doughTemp','捏ね上げ温度 (℃)']],
+    temps: [['roomTemp','室温 (℃)'], ['doughTemp','捏ね上げ温度 (℃)']],
     ferment: false, quality: false },
+  { name: '一次発酵', short: '一次', color: 'var(--st-first)', colorHex: '#B8862F',
+    temps: [['roomTemp','室温 (℃)'], ['riseMin','発酵時間 (分)']],
+    ferment: true, quality: false },
   { name: '分割・丸め', short: '分割', color: 'var(--st-divide)', colorHex: '#6E5A8E',
-    temps: [['dayNo','分割○日目'], ['ballWeight','玉重量 (g)'], ['balls','この日取った玉数 (個)'], ['doughWeight','残り生地量 (g)']],
+    temps: [['doughWeight','総生地量 (g)'], ['pieceWeight','分割重量 (g)'], ['pieces','個数 (個)'], ['benchMin','ベンチタイム (分)']],
     ferment: false, quality: false },
-  { name: '二次発酵', short: '二次発酵', color: 'var(--st-rise)', colorHex: '#3E7A6B',
-    temps: [['dayNo','分割○日目'], ['roomTemp','室温 (℃)']],
+  { name: '成形', short: '成形', color: 'var(--st-shape)', colorHex: '#8A6E4B',
+    temps: [['roomTemp','室温 (℃)']],
+    ferment: false, quality: false },
+  { name: '二次発酵', short: 'ホイロ', color: 'var(--st-rise)', colorHex: '#3E7A6B',
+    temps: [['roomTemp','室温 (℃)'], ['humidity','湿度 (%)'], ['riseMin','発酵時間 (分)']],
     ferment: true, quality: false },
   { name: '焼成・結果', short: '焼成', color: 'var(--st-bake)', colorHex: '#B4452F',
-    temps: [['dayNo','分割○日目'], ['ovenTop','窯上火 (℃)'], ['ovenBottom','窯下火 (℃)'], ['bakeSec','焼成時間 (秒)']],
+    temps: [['ovenTemp','庫内温度 (℃)'], ['steamSec','スチーム (秒)'], ['bakeMin','焼成時間 (分)']],
     ferment: false, quality: true }
 ];
 const FERMENT_LABELS = ['かなり不足', 'やや不足', 'ちょうど良い', 'やや過発酵', '過発酵'];
 const TEMP_LABELS = {
-  flourTemp: '粉温', roomTemp: '室温', waterTemp: '水温',
-  doughTemp: '捏ね上げ', yeast: '生イースト', balls: '玉数',
-  flourPizza: 'ピッツァ用粉', flourYume: 'ゆめちから', water: '水', salt: '塩', koji: '米麹',
-  doughWeight: '総生地量', ballWeight: '玉重量',
-  ovenTop: '窯上火', ovenBottom: '窯下火', bakeSec: '焼成時間', oil: 'オリーブオイル',
-  dayNo: '分割', balls: 'この日の玉数', doughWeight: '残り生地'
+  flourTemp: '粉温', roomTemp: '室温', waterTemp: '水温', doughTemp: '捏ね上げ',
+  flourStrong: '粉', flourSub: '全粒粉など', water: '水', milk: '牛乳', sugar: '砂糖',
+  salt: '塩', yeast: '生イースト', butter: 'バター', egg: '卵', oil: 'オリーブオイル',
+  malt: 'モルト', koji: '米麹',
+  doughWeight: '総生地量', pieceWeight: '分割重量', pieces: '個数', benchMin: 'ベンチ',
+  riseMin: '発酵時間', humidity: '湿度',
+  ovenTemp: '庫内温度', steamSec: 'スチーム', bakeMin: '焼成時間',
+  flourPizza: 'ピッツァ用粉', flourYume: 'ゆめちから', ballWeight: '玉重量', balls: '玉数',
+  ovenTop: '窯上火', ovenBottom: '窯下火', bakeSec: '焼成秒', dayNo: '分割'
 };
 const TEMP_UNITS = {
-  flourTemp: '℃', roomTemp: '℃', waterTemp: '℃',
-  doughTemp: '℃', yeast: 'g', balls: '個',
-  flourPizza: 'g', flourYume: 'g', water: 'ml', salt: 'g', koji: 'g',
-  doughWeight: 'g', ballWeight: 'g',
-  ovenTop: '℃', ovenBottom: '℃', bakeSec: '秒', oil: 'g',
-  dayNo: '日目'
+  flourTemp: '℃', roomTemp: '℃', waterTemp: '℃', doughTemp: '℃',
+  flourStrong: 'g', flourSub: 'g', water: 'ml', milk: 'ml', sugar: 'g',
+  salt: 'g', yeast: 'g', butter: 'g', egg: 'g', oil: 'g', malt: 'g', koji: 'g',
+  doughWeight: 'g', pieceWeight: 'g', pieces: '個', benchMin: '分',
+  riseMin: '分', humidity: '%',
+  ovenTemp: '℃', steamSec: '秒', bakeMin: '分',
+  flourPizza: 'g', flourYume: 'g', ballWeight: 'g', balls: '個',
+  ovenTop: '℃', ovenBottom: '℃', bakeSec: '秒', dayNo: '日目'
 };
-// ↑↓ボタンの刻み幅：粉・生地・玉は10g、水・塩・イースト・麹は1g、温度は0.1℃
+// ↑↓ボタンの刻み幅：粉・水・生地は10g、副材料は1g、時間は5分、温度は5℃
 const INPUT_STEPS = {
-  flourPizza: 10, flourYume: 10, doughWeight: 10, ballWeight: 10, water: 10,
-  salt: 1, yeast: 1, koji: 1, balls: 1,
-  ovenTop: 5, ovenBottom: 5, bakeSec: 5, oil: 1, dayNo: 1
+  flourStrong: 10, flourSub: 10, water: 10, milk: 10, doughWeight: 10, pieceWeight: 10,
+  sugar: 1, salt: 1, yeast: 1, butter: 1, egg: 1, oil: 1, malt: 1, koji: 1, pieces: 1,
+  riseMin: 5, benchMin: 5, humidity: 5, ovenTemp: 5, steamSec: 5, bakeMin: 1,
+  flourPizza: 10, flourYume: 10, ballWeight: 10, balls: 1,
+  ovenTop: 5, ovenBottom: 5, bakeSec: 5, dayNo: 1
 };
 function stepFor(key) { return INPUT_STEPS[key] !== undefined ? INPUT_STEPS[key] : 0.1; }
 
@@ -812,14 +888,17 @@ function getBatches() {
     if (!r.batchId) continue;
     if (!map[r.batchId]) map[r.batchId] = { id: r.batchId, name: r.batchName, records: [] };
     if (r.batchName) map[r.batchId].name = r.batchName;
+    if (r.breadType) map[r.batchId].breadType = r.breadType;
+    if (r.method) map[r.batchId].method = r.method;
     map[r.batchId].records.push(r);
   }
   const list = Object.values(map);
   for (const b of list) {
     b.start = b.records[0]._time;
     b.last = b.records[b.records.length - 1];
-    b.stagesDone = STAGES.map(s => b.records.some(r => r.stage === s.name));
-    b.isDone = b.stagesDone[5];
+    b.stages = stagesFor(b.method);
+    b.stagesDone = b.stages.map(s => b.records.some(r => r.stage === s.name));
+    b.isDone = b.stagesDone[b.stagesDone.length - 1];
     b.photos = b.records.filter(r => r.photoId || r.photoDataUrl)
       .map(r => r.photoDataUrl ? r.photoDataUrl : thumbUrl(r.photoId, 200));
   }
@@ -857,9 +936,27 @@ function renderHome() {
     '<div class="empty-note" style="padding:16px">まだありません</div>';
 }
 
-function stageTrack(stagesDone) {
+// 製法によって使う工程（中種・ポーリッシュのときだけ「種仕込み」が入る）
+function stagesFor(method) {
+  return (method === '中種・ポーリッシュ') ? STAGES : STAGES.filter(s => s.name !== '種仕込み');
+}
+function firstStageName(method) { return (method === '中種・ポーリッシュ') ? '種仕込み' : '本捏ね'; }
+function stageIndex(name) { return Math.max(0, STAGES.findIndex(s => s.name === name)); }
+
+// その工程で入力する項目（本捏ねはパンの種類ごとの材料欄を前に足す）
+function fieldsFor(st, breadType) {
+  if (!st) return [];
+  if (st.name === '本捏ね') {
+    const t = BREAD_TYPES[breadType];
+    if (t) return t.fields.concat(st.temps);
+  }
+  return st.temps;
+}
+function curFields() { return fieldsFor(STAGES[formState.stage], formState.breadType); }
+
+function stageTrack(stagesDone, stages) {
   let html = '<div class="stage-track">';
-  STAGES.forEach((s, i) => {
+  (stages || STAGES).forEach((s, i) => {
     if (i > 0) html += '<div class="stage-connector"></div>';
     const filled = stagesDone[i];
     html += '<div class="stage-dot-wrap">' +
@@ -875,8 +972,7 @@ function lastDivide(b) {
   const divides = b.records.filter(r => r.stage === '分割・丸め');
   if (!divides.length) return null;
   const d = divides[divides.length - 1];
-  const baked = b.records.some(r =>
-    r.stage === '焼成・結果' && String(r.dayNo || '') === String(d.dayNo || ''));
+  const baked = b.records.some(r => r.stage === '焼成・結果' && r._time > d._time);
   return baked ? null : d;
 }
 
@@ -884,21 +980,22 @@ function lastDivide(b) {
 function divideTimerHtml(b, now) {
   const d = lastDivide(b);
   if (!d) return '';
-  return '<div class="divide-timer">⏱ ' + (d.dayNo ? '分割' + d.dayNo + '日目' : '分割') +
-    'から <b>' + elapsedText(d._time, now) + '</b>（' + fmtTime(d._time) + 'に分割）</div>';
+  return '<div class="divide-timer">⏱ 分割から <b>' + elapsedText(d._time, now) +
+    '</b>（' + fmtTime(d._time) + 'に分割）</div>';
 }
 
 function batchCard(b) {
   const now = new Date();
   const age = b.isDone
     ? '<span class="batch-age done">焼成済み</span>'
-    : '<span class="batch-age">発酵 ' + elapsedText(b.start, now) + '</span>';
+    : '<span class="batch-age">仕込みから ' + elapsedText(b.start, now) + '</span>';
   const thumb = b.photos.length
     ? '<img class="batch-thumb" src="' + b.photos[b.photos.length - 1] + '" alt="">'
     : '';
   return '<div class="card batch-card" onclick="openBatch(\'' + b.id + '\')">' +
     '<div class="batch-head"><div class="batch-name">' + esc(b.name) + '</div>' + age + '</div>' +
-    stageTrack(b.stagesDone) +
+    (b.breadType ? '<div class="muted" style="font-size:.8rem">' + esc(b.breadType) + (b.method ? '・' + esc(b.method) : '') + '</div>' : '') +
+    stageTrack(b.stagesDone, b.stages) +
     divideTimerHtml(b, now) +
     '<div class="batch-foot">' + thumb +
     '<div class="batch-last">最終記録：' + esc(b.last.stage) + '（' + fmtTime(b.last._time) + '・' + esc(b.last.staff || '記名なし') + '）</div>' +
@@ -922,9 +1019,11 @@ function renderDetail() {
   if (!b) { showView('home'); return; }
   document.getElementById('detail-name').textContent = b.name;
   document.getElementById('detail-age').textContent = b.isDone
-    ? '焼成済み' : '発酵 ' + elapsedText(b.start, new Date());
+    ? '焼成済み' : '仕込みから ' + elapsedText(b.start, new Date());
+  document.getElementById('detail-name').textContent =
+    b.name + (b.breadType ? '（' + b.breadType + '）' : '');
   document.getElementById('detail-track').innerHTML =
-    stageTrack(b.stagesDone) + divideTimerHtml(b, new Date());
+    stageTrack(b.stagesDone, b.stages) + divideTimerHtml(b, new Date());
 
   const recs = [...b.records].reverse();
   document.getElementById('detail-records').innerHTML = recs.map(r => {
@@ -945,7 +1044,7 @@ function renderDetail() {
     }
 
     const temps = [];
-    for (const key of ['flourPizza', 'flourYume', 'water', 'salt', 'koji', 'yeast', 'doughWeight', 'ballWeight', 'flourTemp', 'roomTemp', 'waterTemp', 'doughTemp', 'oil', 'balls', 'ovenTop', 'ovenBottom', 'bakeSec']) {
+    for (const key of ['flourStrong', 'flourSub', 'water', 'milk', 'sugar', 'salt', 'yeast', 'butter', 'egg', 'oil', 'malt', 'koji', 'doughWeight', 'pieceWeight', 'pieces', 'benchMin', 'riseMin', 'flourTemp', 'roomTemp', 'waterTemp', 'doughTemp', 'humidity', 'ovenTemp', 'steamSec', 'bakeMin', 'flourPizza', 'flourYume', 'ballWeight', 'balls', 'ovenTop', 'ovenBottom', 'bakeSec']) {
       if (key === 'dayNo') continue;
       if (r[key] !== '' && r[key] !== null && r[key] !== undefined) {
         temps.push('<div class="temp-item">' + TEMP_LABELS[key] + '　<b>' + r[key] + '</b>' + TEMP_UNITS[key] + '</div>');
@@ -953,25 +1052,24 @@ function renderDetail() {
     }
     if (temps.length) html += '<div class="temp-grid">' + temps.join('') + '</div>';
 
-    if (r.stage === 'ビガ仕込み') {
-      const f = (parseFloat(r.flourPizza) || 0) + (parseFloat(r.flourYume) || 0);
-      const w = parseFloat(r.water) || 0;
-      if (f > 0 && w > 0) {
-        html += '<div class="temp-item" style="margin-top:8px">💧 ビガ加水率　<b>' + (Math.round(w / f * 1000) / 10) + '</b>%</div>';
+    // 加水率・塩分の表示（種を使った日は合算。古いピザの記録にも対応）
+    if (r.stage === '種仕込み' || r.stage === '本捏ね' || r.stage === 'ビガ仕込み') {
+      const num = (o, k) => parseFloat(o && o[k]) || 0;
+      const flourOf = o => num(o, 'flourStrong') + num(o, 'flourSub') + num(o, 'flourPizza') + num(o, 'flourYume');
+      const waterOf = o => num(o, 'water') + num(o, 'milk');
+      let f = flourOf(r), w = waterOf(r), note = '';
+      if (r.stage === '本捏ね') {
+        const sd = b.records.find(x => x.stage === '種仕込み' || x.stage === 'ビガ仕込み');
+        if (sd) { f += flourOf(sd); w += waterOf(sd); note = '（種こみ）'; }
       }
-    }
-    if (r.stage === '本捏ね') {
-      const bgr = b.records.find(x => x.stage === 'ビガ仕込み');
-      if (bgr) {
-        const f = (parseFloat(bgr.flourPizza) || 0) + (parseFloat(bgr.flourYume) || 0) + (parseFloat(r.flourPizza) || 0);
-        const w = (parseFloat(bgr.water) || 0) + (parseFloat(r.water) || 0);
-        if (f > 0 && w > 0) {
-          html += '<div class="temp-item" style="margin-top:8px">💧 トータル加水率　<b>' + (Math.round(w / f * 1000) / 10) + '</b>%（粉' + f + 'g・水' + w + 'ml）</div>';
-        }
-        const sl = parseFloat(r.salt) || 0;
-        if (f > 0 && sl > 0) {
-          html += '<div class="temp-item" style="margin-top:6px">🧂 塩分　対粉 <b>' + (Math.round(sl / f * 1000) / 10) + '</b>%・水込み <b>' + (Math.round(sl / (f + w) * 1000) / 10) + '</b>%</div>';
-        }
+      if (f > 0 && w > 0) {
+        html += '<div class="temp-item" style="margin-top:8px">💧 加水率' + note + '　<b>' +
+          (Math.round(w / f * 1000) / 10) + '</b>%（粉' + f + 'g・水分' + w + 'ml）</div>';
+      }
+      const sl = parseFloat(r.salt) || 0;
+      if (f > 0 && sl > 0) {
+        html += '<div class="temp-item" style="margin-top:6px">🧂 塩分　対粉 <b>' +
+          (Math.round(sl / f * 1000) / 10) + '</b>%</div>';
       }
     }
 
@@ -1077,7 +1175,7 @@ function renderTempPanel(wrap, b, log) {
       const mn = Math.round(Math.min.apply(null, temps) * 10) / 10;
       const mx = Math.round(Math.max.apply(null, temps) * 10) / 10;
       html += '<div class="temp-period">' +
-        '<div class="tp-head">' + esc(p.label) + ' <span class="muted">' + esc(sensor) + '・' + elapsedText(t0, t1) + (rTo ? '' : '（進行中）') + '</span></div>' +
+        '<div class="tp-head">' + esc(p.label) + ' <span class="muted">' + esc(sensorLabel(sensor)) + '・' + elapsedText(t0, t1) + (rTo ? '' : '（進行中）') + '</span></div>' +
         '<div class="tp-stats">平均 <b>' + avg + '℃</b>　最低 ' + mn + '℃　最高 ' + mx + '℃　<span class="muted">振れ幅 ' + (Math.round((mx - mn) * 10) / 10) + '℃</span></div>' +
         sparkline(sel) +
         '<button type="button" class="btn-ghost" style="margin-top:6px;padding:8px;font-size:.82rem" ' +
@@ -1190,7 +1288,7 @@ function renderTempChart() {
   html += '<div class="stage-select" style="margin:8px 0">' + allNames.map(n =>
     '<button type="button" class="stage-pill' + (tempChart.hidden[n] ? '' : ' on') + '"' +
     (tempChart.hidden[n] ? '' : ' style="background:' + (SENSOR_COLORS[n] || '#888') + '"') +
-    ' onclick="toggleSensor(\'' + n + '\')">' + esc(n) + '</button>'
+    ' onclick="toggleSensor(\'' + n + '\')">' + esc(sensorLabel(n)) + '</button>'
   ).join('') + '</div>';
   html += tempChartSvg(shown, from.getTime(), to.getTime());
   // 統計
@@ -1199,7 +1297,7 @@ function renderTempChart() {
     const avg = Math.round(temps.reduce((a, c) => a + c, 0) / temps.length * 10) / 10;
     const mn = Math.round(Math.min.apply(null, temps) * 10) / 10;
     const mx = Math.round(Math.max.apply(null, temps) * 10) / 10;
-    return '<div class="tp-stats"><b style="color:' + (SENSOR_COLORS[n] || '#888') + '">' + esc(n) + '</b>　' +
+    return '<div class="tp-stats"><b style="color:' + (SENSOR_COLORS[n] || '#888') + '">' + esc(sensorLabel(n)) + '</b>　' +
       '平均 <b>' + avg + '℃</b>　最低 ' + mn + '℃　最高 ' + mx + '℃　<span class="muted">振れ幅 ' + (Math.round((mx - mn) * 10) / 10) + '℃</span></div>';
   }).join('') + '</div></div>';
   out.innerHTML = html;
@@ -1274,13 +1372,49 @@ function demoTempLog(b) {
 
 // ---------- フォーム ----------
 function openNewBatch() {
-  formState = { isNewBatch: true, stage: 0, ferment: 0, quality: 0, photoData: '', sizes: [] };
+  const type = Object.keys(BREAD_TYPES)[0];
+  const method = BREAD_TYPES[type].method;
+  formState = { isNewBatch: true, stage: stageIndex(firstStageName(method)),
+    ferment: 0, quality: 0, photoData: '', sizes: [], breadType: type, method: method };
   const d = new Date();
   document.getElementById('form-title').textContent = '新しい生地を仕込む';
   document.getElementById('form-batchname-wrap').style.display = 'block';
-  document.getElementById('f-batchname').value = (d.getMonth() + 1) + '/' + d.getDate() + ' 仕込み';
+  document.getElementById('f-batchname').value = (d.getMonth() + 1) + '/' + d.getDate() + ' ' + type;
   setupFormCommon();
+  renderTypePills();
   showView('form');
+}
+
+// パンの種類・製法の選択ボタン
+function renderTypePills() {
+  const tw = document.getElementById('f-types');
+  const mw = document.getElementById('f-methods');
+  if (!tw || !mw) return;
+  tw.innerHTML = Object.keys(BREAD_TYPES).map(t =>
+    '<button type="button" class="stage-pill' + (formState.breadType === t ? ' on' : '') + '"' +
+    (formState.breadType === t ? ' style="background:var(--primary)"' : '') +
+    ' onclick="pickBreadType(\'' + t + '\')">' + t + '</button>').join('');
+  mw.innerHTML = METHODS.map(m =>
+    '<button type="button" class="stage-pill' + (formState.method === m ? ' on' : '') + '"' +
+    (formState.method === m ? ' style="background:var(--primary)"' : '') +
+    ' onclick="pickMethod(\'' + m + '\')">' + m + '</button>').join('');
+}
+
+function pickBreadType(t) {
+  formState.breadType = t;
+  formState.method = BREAD_TYPES[t].method;
+  formState.stage = stageIndex(firstStageName(formState.method));
+  const d = new Date();
+  document.getElementById('f-batchname').value = (d.getMonth() + 1) + '/' + d.getDate() + ' ' + t;
+  renderTypePills();
+  renderStagePills();
+}
+
+function pickMethod(m) {
+  formState.method = m;
+  formState.stage = stageIndex(firstStageName(m));
+  renderTypePills();
+  renderStagePills();
 }
 
 function openRecordForm() {
@@ -1288,8 +1422,9 @@ function openRecordForm() {
   if (!b) return;
   // 次にやりそうな工程を自動で選ぶ（未記録の最初の工程）
   let next = b.stagesDone.findIndex(x => !x);
-  if (next < 0) next = 5;
-  formState = { isNewBatch: false, stage: next, ferment: 0, quality: 0, photoData: '', sizes: [] };
+  const nextName = (next < 0 ? b.stages[b.stages.length - 1] : b.stages[next]).name;
+  formState = { isNewBatch: false, stage: stageIndex(nextName), ferment: 0, quality: 0,
+    photoData: '', sizes: [], breadType: b.breadType, method: b.method };
   document.getElementById('form-title').textContent = b.name + ' に記録を追加';
   document.getElementById('form-batchname-wrap').style.display = 'none';
   setupFormCommon();
@@ -1319,11 +1454,15 @@ function setupFormCommon() {
 
 function renderStagePills() {
   const wrap = document.getElementById('f-stages');
-  wrap.innerHTML = STAGES.map((s, i) =>
-    '<button type="button" class="stage-pill' + (i === formState.stage ? ' on' : '') + '"' +
-    (i === formState.stage ? ' style="background:' + s.colorHex + '"' : '') +
-    ' onclick="selectStage(' + i + ')">' + s.name + '</button>'
-  ).join('');
+  let list = stagesFor(formState.method);
+  const cur = STAGES[formState.stage];
+  if (cur && list.indexOf(cur) < 0) list = [cur].concat(list);
+  wrap.innerHTML = list.map(s => {
+    const i = STAGES.indexOf(s);
+    return '<button type="button" class="stage-pill' + (i === formState.stage ? ' on' : '') + '"' +
+      (i === formState.stage ? ' style="background:' + s.colorHex + '"' : '') +
+      ' onclick="selectStage(' + i + ')">' + s.name + '</button>';
+  }).join('');
   renderStageFields();
 }
 
@@ -1334,85 +1473,57 @@ function selectStage(i) {
 
 function renderStageFields() {
   const st = STAGES[formState.stage];
-  // 数値入力欄
+  const fields = curFields();
   const tw = document.getElementById('f-temps');
-  if (st.temps.length) {
-    tw.innerHTML = '<div class="num-row">' + st.temps.map(([key, label]) =>
+  if (fields.length) {
+    tw.innerHTML = '<div class="num-row">' + fields.map(([key, label]) =>
       '<div><label class="f-label">' + label + '</label>' +
       '<input type="number" step="' + stepFor(key) + '" inputmode="decimal" id="fn-' + key + '" placeholder="—"></div>'
     ).join('') + '</div>';
-    const defs = INGREDIENT_DEFAULTS[st.name] || {};
-    for (const k in defs) {
-      const el = document.getElementById('fn-' + k);
-      if (el && el.value === '') el.value = defs[k];
-    }
-    if (['分割・丸め', '二次発酵', '焼成・結果'].indexOf(st.name) >= 0 && !formState.isNewBatch) {
-      const dEl = document.getElementById('fn-dayNo');
-      if (dEl && dEl.value === '') {
-        const n = currentDayNo(currentBatchId);
-        if (n > 0) dEl.value = n;
-      }
-    }
+    applyStageDefaults(st);
+
     if (st.name === '分割・丸め') {
-      const dwEl = document.getElementById('fn-doughWeight');
-      if (dwEl && dwEl.value === '' && !formState.isNewBatch) {
-        const total = batchDoughWeight(currentBatchId);
-        const usedG = usedBalls(currentBatchId) * (INGREDIENT_DEFAULTS['分割・丸め'].ballWeight || 190);
-        if (total > 0) dwEl.value = Math.max(0, Math.round(total - usedG));
-      }
       tw.insertAdjacentHTML('beforeend',
         '<div class="muted" id="f-ball-calc" style="margin-top:8px;font-weight:700"></div>');
-      ['fn-doughWeight', 'fn-ballWeight', 'fn-balls'].forEach(id => {
+      ['fn-doughWeight', 'fn-pieceWeight', 'fn-pieces'].forEach(id => {
         const e = document.getElementById(id);
         if (e) e.addEventListener('input', updateBallCalc);
       });
       updateBallCalc();
     }
-    if (st.name === 'ビガ仕込み') {
+    if (st.name === '本捏ね') {
       tw.insertAdjacentHTML('afterbegin',
-        '<label class="f-label">🎯 玉数から逆算 <span class="opt">入れると下の配合が自動計算されます</span></label>' +
+        '<label class="f-label">🎯 個数から逆算 <span class="opt">入れると下の配合が自動計算されます</span></label>' +
         '<div class="num-row">' +
-        '<div><label class="f-label">作りたい玉数 (個)</label><input type="number" step="1" inputmode="numeric" id="rv-balls" placeholder="例：21"></div>' +
-        '<div><label class="f-label">玉重量 (g)</label><input type="number" step="10" inputmode="decimal" id="rv-weight" value="190"></div>' +
+        '<div><label class="f-label">作りたい個数</label><input type="number" step="1" inputmode="numeric" id="rv-balls" placeholder="例：4"></div>' +
+        '<div><label class="f-label">1個の重さ (g)</label><input type="number" step="10" inputmode="decimal" id="rv-weight"></div>' +
         '<div><label class="f-label">余り生地 (g) <span class="opt">予備・試作分</span></label><input type="number" step="10" inputmode="decimal" id="rv-spare" value="100"></div>' +
         '</div>' +
         '<div class="muted" id="rv-out" style="margin:6px 0 10px;font-weight:700"></div>');
+      const t = BREAD_TYPES[formState.breadType];
+      const rw = document.getElementById('rv-weight');
+      if (rw && t) rw.value = t.piece;
       ['rv-balls', 'rv-weight', 'rv-spare'].forEach(id => {
         const e = document.getElementById(id);
         if (e) e.addEventListener('input', updateReverseCalc);
       });
-    }
-    if (st.name === '本捏ね' && !formState.isNewBatch) {
-      // ビガ記録の量から倍率を判定し、本捏ねの初期値をスケーリング
-      const bg = bigaValues(currentBatchId);
-      const std = INGREDIENT_DEFAULTS['ビガ仕込み'];
-      const stdBigaFlour = (std.flourPizza || 0) + (std.flourYume || 0);
-      if (bg && bg.flour > 0 && stdBigaFlour > 0) {
-        const k = bg.flour / stdBigaFlour;
-        if (Math.abs(k - 1) > 0.01) {
-          const mn = INGREDIENT_DEFAULTS['本捏ね'];
-          const set = (key, val) => { const e = document.getElementById('fn-' + key); if (e) e.value = val; };
-          set('flourPizza', Math.round(mn.flourPizza * k / 10) * 10);
-          set('water', Math.round(mn.water * k / 10) * 10);
-          set('salt', Math.round(mn.salt * k));
-          set('yeast', Math.max(1, Math.round(mn.yeast * k)));
-          set('koji', Math.round(mn.koji * k));
-        }
+      if (!formState.isNewBatch && seedValues(currentBatchId)) {
+        tw.insertAdjacentHTML('afterbegin',
+          '<div class="divide-timer">🌱 種を使う日です。上の粉と水は<b>種に使った分を引いた量</b>を入れてください</div>');
       }
     }
-    if (st.name === '二次発酵' && !formState.isNewBatch) {
+    if ((st.name === '二次発酵' || st.name === '成形') && !formState.isNewBatch) {
       const bb = getBatches().find(x => x.id === currentBatchId);
       const dv = bb ? lastDivide(bb) : null;
       if (dv) {
         tw.insertAdjacentHTML('beforeend',
-          '<div class="divide-timer">⏱ ' + (dv.dayNo ? '分割' + dv.dayNo + '日目' : '分割') +
-          'から <b>' + elapsedText(dv._time, new Date()) + '</b>経過</div>');
+          '<div class="divide-timer">⏱ 分割から <b>' + elapsedText(dv._time, new Date()) + '</b>経過</div>');
       }
     }
-    if (st.name === 'ビガ仕込み' || st.name === '本捏ね') {
+    if (st.name === '種仕込み' || st.name === '本捏ね') {
       tw.insertAdjacentHTML('beforeend',
         '<div class="muted" id="f-hydration" style="margin-top:8px;font-weight:700"></div>');
-      ['fn-flourPizza', 'fn-flourYume', 'fn-water', 'fn-salt'].forEach(id => {
+      ['fn-flourStrong', 'fn-flourSub', 'fn-water', 'fn-milk', 'fn-salt'].forEach(id => {
         const e = document.getElementById(id);
         if (e) e.addEventListener('input', updateHydration);
       });
@@ -1436,13 +1547,36 @@ function renderStageFields() {
   renderSensorChips();
 }
 
+// パンの種類に合わせて初期値を入れる（空欄のときだけ）
+function applyStageDefaults(st) {
+  const t = BREAD_TYPES[formState.breadType];
+  if (!t) return;
+  const set = (k, v) => {
+    const e = document.getElementById('fn-' + k);
+    if (e && e.value === '' && v !== undefined && v !== null) e.value = v;
+  };
+  if (st.name === '本捏ね') { for (const k in t.defaults) set(k, t.defaults[k]); }
+  if (st.name === '焼成・結果') { for (const k in t.bake) set(k, t.bake[k]); }
+  if (st.name === '分割・丸め') {
+    set('pieceWeight', t.piece);
+    if (!formState.isNewBatch) {
+      const total = batchDoughWeight(currentBatchId);
+      if (total > 0) set('doughWeight', total);
+    }
+  }
+}
+
+// 生地になる材料の合計（種仕込み＋本捏ね。古いピザの記録にも対応）
+const DOUGH_KEYS = ['flourStrong', 'flourSub', 'water', 'milk', 'sugar', 'salt', 'yeast',
+  'butter', 'egg', 'oil', 'malt', 'koji', 'flourPizza', 'flourYume'];
+
 function batchDoughWeight(batchId) {
   const b = getBatches().find(x => x.id === batchId);
   if (!b) return 0;
   let total = 0;
   for (const r of b.records) {
-    if (r.stage === 'ビガ仕込み' || r.stage === '本捏ね') {
-      for (const k of ['flourPizza', 'flourYume', 'water', 'salt', 'koji', 'yeast']) {
+    if (r.stage === '種仕込み' || r.stage === '本捏ね' || r.stage === 'ビガ仕込み') {
+      for (const k of DOUGH_KEYS) {
         const v = parseFloat(r[k]);
         if (!isNaN(v)) total += v;
       }
@@ -1451,24 +1585,24 @@ function batchDoughWeight(batchId) {
   return Math.round(total);
 }
 
+// 総生地量÷分割重量から個数と残りを計算して表示
 function updateBallCalc() {
   const el = document.getElementById('f-ball-calc');
   if (!el) return;
-  const dwEl = document.getElementById('fn-doughWeight');
-  const bwEl = document.getElementById('fn-ballWeight');
-  const ballsEl = document.getElementById('fn-balls');
-  const dw = dwEl ? parseFloat(dwEl.value) : NaN;
-  const bw = bwEl ? parseFloat(bwEl.value) : NaN;
+  const num = id => { const e = document.getElementById(id); return e ? parseFloat(e.value) : NaN; };
+  const dw = num('fn-doughWeight'), bw = num('fn-pieceWeight');
+  const pcEl = document.getElementById('fn-pieces');
   if (dw > 0 && bw > 0) {
     const n = Math.floor(dw / bw);
-    const taken = ballsEl && ballsEl.value !== '' ? parseFloat(ballsEl.value) : 0;
-    let txt = '🍕 残り ' + dw + 'g ＝ 最大 ' + n + '玉ぶん';
+    if (pcEl && pcEl.value === '') pcEl.value = n;
+    const taken = pcEl && pcEl.value !== '' ? parseFloat(pcEl.value) : 0;
+    let txt = '🍞 ' + dw + 'g ÷ ' + bw + 'g ＝ 最大 ' + n + '個';
     if (taken > 0) {
-      txt += '　→ この日 ' + taken + '玉（' + (taken * bw) + 'g）取ると、残り ' + Math.round(dw - taken * bw) + 'g・約' + Math.floor((dw - taken * bw) / bw) + '玉ぶん';
+      txt += '　→ ' + taken + '個（' + Math.round(taken * bw) + 'g）で、残り ' + Math.round(dw - taken * bw) + 'g';
     }
     el.textContent = txt;
   } else {
-    el.textContent = '残り生地量と玉重量を入れると、取れる玉数を計算します';
+    el.textContent = '総生地量と分割重量を入れると、取れる個数を計算します';
   }
 }
 
@@ -1495,78 +1629,83 @@ function usedBalls(batchId) {
   return n;
 }
 
-function bigaValues(batchId) {
+// 種仕込みの粉と水（中種・ポーリッシュを使った日）
+function seedValues(batchId) {
   const b = getBatches().find(x => x.id === batchId);
   if (!b) return null;
-  const r = b.records.find(x => x.stage === 'ビガ仕込み');
+  const r = b.records.find(x => x.stage === '種仕込み');
   if (!r) return null;
   return {
-    flour: (parseFloat(r.flourPizza) || 0) + (parseFloat(r.flourYume) || 0),
+    flour: (parseFloat(r.flourStrong) || 0) + (parseFloat(r.flourSub) || 0),
     water: parseFloat(r.water) || 0
   };
 }
 
+function pct(a, b) { return Math.round(a / b * 1000) / 10; }
+
+// 加水率・塩分をリアルタイム表示（牛乳も水分に数える）
 function updateHydration() {
   const el = document.getElementById('f-hydration');
   if (!el) return;
   const st = STAGES[formState.stage];
-  function v(id) { const e = document.getElementById(id); return e ? (parseFloat(e.value) || 0) : 0; }
-  if (st.name === 'ビガ仕込み') {
-    const f = v('fn-flourPizza') + v('fn-flourYume');
-    const w = v('fn-water');
+  const v = id => { const e = document.getElementById(id); return e ? (parseFloat(e.value) || 0) : 0; };
+  if (st.name === '種仕込み') {
+    const f = v('fn-flourStrong'), w = v('fn-water');
     el.textContent = (f > 0 && w > 0)
-      ? '💧 ビガ加水率 ' + (Math.round(w / f * 1000) / 10) + '%（粉' + f + 'g・水' + w + 'ml）'
-      : '';
-  } else if (st.name === '本捏ね') {
-    const bg = formState.isNewBatch ? null : bigaValues(currentBatchId);
-    const f2 = v('fn-flourPizza'), w2 = v('fn-water');
-    if (bg && (bg.flour + f2) > 0) {
-      const f = bg.flour + f2, w = bg.water + w2;
-      const salt = v('fn-salt');
-      let txt = '💧 トータル加水率 ' + (Math.round(w / f * 1000) / 10) + '%（粉' + f + 'g・水' + w + 'ml）';
-      if (salt > 0) {
-        txt += '　🧂 塩分 対粉' + (Math.round(salt / f * 1000) / 10) + '%・水込み' + (Math.round(salt / (f + w) * 1000) / 10) + '%';
-      }
-      el.textContent = txt;
-    } else {
-      el.textContent = 'ビガ仕込みの記録が無いため、トータル加水率は計算できません';
-    }
+      ? '💧 種の加水率 ' + pct(w, f) + '%（粉' + f + 'g・水' + w + 'ml）' : '';
+    return;
   }
+  if (st.name !== '本捏ね') { el.textContent = ''; return; }
+  const sd = formState.isNewBatch ? null : seedValues(currentBatchId);
+  let f = v('fn-flourStrong') + v('fn-flourSub');
+  let w = v('fn-water') + v('fn-milk');
+  let note = '';
+  if (sd) { f += sd.flour; w += sd.water; note = '（種こみ）'; }
+  if (f <= 0) { el.textContent = ''; return; }
+  let txt = '💧 加水率' + note + ' ' + pct(w, f) + '%（粉' + f + 'g・水分' + w + 'ml）';
+  const salt = v('fn-salt');
+  if (salt > 0) txt += '　🧂 塩分 対粉' + pct(salt, f) + '%';
+  el.textContent = txt;
 }
 
-// 標準配合の総生地量（ビガ＋本捏ねの初期値合計）
-function defaultBatchTotals() {
-  let t = 0;
-  for (const name of ['ビガ仕込み', '本捏ね']) {
-    const o = INGREDIENT_DEFAULTS[name] || {};
-    for (const k in o) t += o[k];
-  }
-  return t;
+// 標準配合の総生地量（パンの種類ごと）
+function defaultBatchTotals(type) {
+  const t = BREAD_TYPES[type];
+  if (!t) return 0;
+  let s = 0;
+  for (const k in t.defaults) s += t.defaults[k];
+  return s;
 }
 
-// 玉数×玉重量から必要量を逆算してビガ欄に反映
+// 個数×1個の重さから、必要な配合を逆算して本捏ね欄に入れる
 function updateReverseCalc() {
   const nEl = document.getElementById('rv-balls');
   const wEl = document.getElementById('rv-weight');
   const out = document.getElementById('rv-out');
   if (!nEl || !wEl || !out) return;
+  const t = BREAD_TYPES[formState.breadType];
+  if (!t) return;
   const sEl = document.getElementById('rv-spare');
   const n = parseFloat(nEl.value), bw = parseFloat(wEl.value);
   const spare = sEl ? (parseFloat(sEl.value) || 0) : 0;
   if (!(n > 0 && bw > 0)) { out.textContent = ''; return; }
   const target = n * bw + spare;
-  const k = target / defaultBatchTotals();
+  const base = defaultBatchTotals(formState.breadType);
+  if (!base) return;
+  const k = target / base;
   const r10 = x => Math.round(x / 10) * 10;
-  const r1 = x => Math.round(x);
-  const set = (key, val) => { const e = document.getElementById('fn-' + key); if (e) e.value = val; };
-  const bg = INGREDIENT_DEFAULTS['ビガ仕込み'];
-  set('flourPizza', r10(bg.flourPizza * k));
-  set('flourYume', r10(bg.flourYume * k));
-  set('water', r10(bg.water * k));
-  set('yeast', Math.max(1, r1(bg.yeast * k)));
-  const mn = INGREDIENT_DEFAULTS['本捏ね'];
-  out.innerHTML = '🍕 ' + n + '玉 × ' + bw + 'g ＋ 余り' + spare + 'g ＝ 総生地 ' + Math.round(target) + 'g（標準配合の' + Math.round(k * 100) + '%）→ 下のビガ欄に反映済み<br>' +
-    '本捏ねの目安：粉' + r10(mn.flourPizza * k) + 'g・水' + r10(mn.water * k) + 'ml・塩' + r1(mn.salt * k) + 'g・イースト' + Math.max(1, r1(mn.yeast * k)) + 'g・麹' + r1(mn.koji * k) + 'g（本捏ね画面で自動入力されます）';
+  const parts = [];
+  for (const [key, label] of t.fields) {
+    const b0 = t.defaults[key];
+    if (b0 === undefined) continue;
+    const big = (key === 'flourStrong' || key === 'flourSub' || key === 'water' || key === 'milk');
+    const val = big ? r10(b0 * k) : Math.max(1, Math.round(b0 * k));
+    const e = document.getElementById('fn-' + key);
+    if (e) e.value = val;
+    parts.push(label.replace(/\s*\(.*\)$/, '') + ' ' + val);
+  }
+  out.innerHTML = '🍞 ' + n + '個 × ' + bw + 'g ＋ 余り' + spare + 'g ＝ 総生地 ' +
+    Math.round(target) + 'g（標準配合の' + Math.round(k * 100) + '%）<br>' + parts.join('・');
   updateHydration();
 }
 
@@ -1586,16 +1725,24 @@ async function fetchSensorTemps() {
   } catch (err) {}
 }
 
+// センサーの値が1つも取れないとき、黙って消えると気づけないので理由を出す
+function sensorDownNotice() {
+  return '<div class="muted" style="margin-top:10px">' +
+    '📡 センサーの現在値を取得できません。SwitchBotアプリでハブミニがオフラインになっていないか確認してください（温度は手入力できます）' +
+    '</div>';
+}
+
 function renderSensorChips() {
   const wrap = document.getElementById('f-sensors');
   if (!wrap) return;
-  if (!sensorTemps || !Object.keys(sensorTemps).length) { wrap.innerHTML = ''; return; }
+  if (!sensorTemps) { wrap.innerHTML = ''; return; }
+  if (!Object.keys(sensorTemps).length) { wrap.innerHTML = sensorDownNotice(); return; }
   wrap.innerHTML =
     '<div class="muted" style="margin-top:10px;font-weight:700">📡 センサー現在値（タップで室温欄へ）</div>' +
     '<div class="stage-select" style="margin-top:6px">' +
     Object.keys(sensorTemps).map(n =>
       '<button type="button" class="stage-pill" onclick="applySensorTemp(\'' + n + '\')">' +
-      esc(n) + ' ' + sensorTemps[n].temp + '℃</button>'
+      esc(sensorLabel(n)) + ' ' + sensorTemps[n].temp + '℃</button>'
     ).join('') + '</div>';
   autoFillRoomTemp();
 }
@@ -1692,7 +1839,7 @@ function openEditForm(row) {
   formState = {
     isNewBatch: false, editRow: row, stage: idx >= 0 ? idx : 0,
     ferment: Number(r.ferment) || 0, quality: Number(r.quality) || 0,
-    photoData: '', sizes: []
+    photoData: '', sizes: [], breadType: b.breadType, method: b.method
   };
   document.getElementById('form-title').textContent = '✏️ 記録を直す';
   document.getElementById('form-batchname-wrap').style.display = 'none';
@@ -1705,7 +1852,7 @@ function openEditForm(row) {
 
   // 数値欄を元の値で上書き（自動入力より優先）
   const st = STAGES[formState.stage];
-  for (const pair of st.temps) {
+  for (const pair of fieldsFor(st, formState.breadType)) {
     const el = document.getElementById('fn-' + pair[0]);
     if (el) {
       const v = r[pair[0]];
@@ -1760,15 +1907,19 @@ async function saveRecord() {
   const st = STAGES[formState.stage];
   const btn = document.getElementById('f-save');
 
-  let batchId, batchName;
+  let batchId, batchName, breadType, method;
   if (formState.isNewBatch) {
     batchName = document.getElementById('f-batchname').value.trim();
     if (!batchName) { toast('バッチ名を入れてください'); return; }
     batchId = 'B' + Date.now();
+    breadType = formState.breadType || '';
+    method = formState.method || '';
   } else {
     const b = getBatches().find(x => x.id === currentBatchId);
     batchId = b.id;
     batchName = b.name;
+    breadType = b.breadType || formState.breadType || '';
+    method = b.method || formState.method || '';
   }
 
   const staff = document.getElementById('f-staff').value.trim();
@@ -1780,6 +1931,8 @@ async function saveRecord() {
     recordedAt: new Date(document.getElementById('f-time').value).toISOString(),
     batchId: batchId,
     batchName: batchName,
+    breadType: breadType,
+    method: method,
     stage: st.name,
     memo: document.getElementById('f-memo').value.trim(),
     staff: staff,
@@ -1788,7 +1941,7 @@ async function saveRecord() {
     photoBase64: formState.photoData || '',
     sizes: (formState.sizes && formState.sizes.length) ? formState.sizes.join(', ') : ''
   };
-  for (const [key] of st.temps) {
+  for (const [key] of curFields()) {
     const el = document.getElementById('fn-' + key);
     payload[key] = el && el.value !== '' ? el.value : '';
   }
@@ -2023,74 +2176,91 @@ function commitMeasure() {
 // ---------- デモ用サンプルデータ ----------
 function svgUrl(s) { return 'data:image/svg+xml;utf8,' + encodeURIComponent(s); }
 
-const PHOTO_BIGA = svgUrl('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">' +
+const PHOTO_DOUGH = svgUrl('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">' +
   '<rect width="400" height="300" fill="#9A8B76"/>' +
-  '<ellipse cx="200" cy="165" rx="155" ry="110" fill="#454140"/>' +
-  '<ellipse cx="200" cy="158" rx="132" ry="90" fill="#5C5650"/>' +
-  '<g fill="#EFE3C8"><circle cx="150" cy="140" r="22"/><circle cx="195" cy="125" r="17"/><circle cx="238" cy="142" r="24"/><circle cx="170" cy="175" r="19"/><circle cx="215" cy="180" r="21"/><circle cx="256" cy="175" r="14"/><circle cx="130" cy="168" r="13"/><circle cx="196" cy="155" r="15"/></g>' +
-  '<g fill="#E2D0AC"><circle cx="160" cy="150" r="9"/><circle cx="225" cy="160" r="8"/><circle cx="185" cy="192" r="10"/><circle cx="248" cy="128" r="7"/></g>' +
-  '<text x="200" y="285" text-anchor="middle" font-size="16" fill="#fff" opacity=".8">（デモ用イラスト）</text></svg>');
+  '<ellipse cx="200" cy="170" rx="150" ry="105" fill="#C9CED2"/>' +
+  '<ellipse cx="200" cy="162" rx="128" ry="86" fill="#E4E8EB"/>' +
+  '<ellipse cx="200" cy="168" rx="105" ry="68" fill="#F2E7CE"/>' +
+  '<ellipse cx="172" cy="146" rx="46" ry="26" fill="#FAF3E2" opacity=".75"/>' +
+  '<g fill="#DCC9A0"><circle cx="160" cy="186" r="6"/><circle cx="214" cy="192" r="7"/><circle cx="246" cy="166" r="5"/><circle cx="196" cy="156" r="4"/></g>' +
+  '<text x="200" y="288" text-anchor="middle" font-size="16" fill="#fff" opacity=".8">（デモ用イラスト）</text></svg>');
 
-const PHOTO_BIGA2 = svgUrl('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">' +
+const PHOTO_RISEN = svgUrl('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">' +
   '<rect width="400" height="300" fill="#9A8B76"/>' +
-  '<ellipse cx="200" cy="170" rx="155" ry="105" fill="#454140"/>' +
-  '<ellipse cx="200" cy="150" rx="128" ry="88" fill="#F2E7CE"/>' +
-  '<ellipse cx="175" cy="128" rx="55" ry="32" fill="#FAF3E2" opacity=".8"/>' +
-  '<g fill="#DCC9A0"><circle cx="150" cy="165" r="7"/><circle cx="200" cy="182" r="9"/><circle cx="245" cy="160" r="6"/><circle cx="180" cy="145" r="5"/><circle cx="225" cy="135" r="6"/><circle cx="160" cy="195" r="5"/></g>' +
-  '<text x="200" y="285" text-anchor="middle" font-size="16" fill="#fff" opacity=".8">（デモ用イラスト）</text></svg>');
+  '<ellipse cx="200" cy="180" rx="150" ry="100" fill="#C9CED2"/>' +
+  '<path d="M80 180 Q80 86 200 86 Q320 86 320 180 Z" fill="#F7EFDC"/>' +
+  '<ellipse cx="200" cy="180" rx="120" ry="34" fill="#EFE3C8"/>' +
+  '<g fill="#E0CFA6"><circle cx="150" cy="140" r="9"/><circle cx="205" cy="120" r="11"/><circle cx="252" cy="146" r="8"/><circle cx="182" cy="166" r="7"/></g>' +
+  '<text x="200" y="288" text-anchor="middle" font-size="16" fill="#fff" opacity=".8">（デモ用イラスト・2.5倍に膨らんだ状態）</text></svg>');
 
-const PHOTO_BALLS = svgUrl('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">' +
+const PHOTO_PIECES = svgUrl('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">' +
   '<rect width="400" height="300" fill="#6E6459"/>' +
   '<rect x="20" y="30" width="360" height="240" rx="14" fill="#B9BEC3"/>' +
   '<rect x="34" y="44" width="332" height="212" rx="9" fill="#CDD2D6"/>' +
-  '<g fill="#F2E7CE" stroke="#DCC9A0" stroke-width="2"><circle cx="105" cy="105" r="42"/><circle cx="200" cy="105" r="42"/><circle cx="295" cy="105" r="42"/><circle cx="105" cy="200" r="42"/><circle cx="200" cy="200" r="42"/></g>' +
-  '<g fill="#FAF3E2" opacity=".8"><ellipse cx="93" cy="92" rx="16" ry="10"/><ellipse cx="188" cy="92" rx="16" ry="10"/><ellipse cx="283" cy="92" rx="16" ry="10"/><ellipse cx="93" cy="187" rx="16" ry="10"/><ellipse cx="188" cy="187" rx="16" ry="10"/></g>' +
-  '<circle cx="295" cy="200" r="20" fill="#D8B24A" stroke="#B8912F" stroke-width="3"/>' +
-  '<circle cx="295" cy="200" r="12" fill="none" stroke="#B8912F" stroke-width="1.5"/>' +
-  '<text x="200" y="290" text-anchor="middle" font-size="16" fill="#fff" opacity=".8">（デモ用イラスト・右下は基準の500円玉）</text></svg>');
+  '<g fill="#F2E7CE" stroke="#DCC9A0" stroke-width="2"><circle cx="105" cy="105" r="42"/><circle cx="200" cy="105" r="42"/><circle cx="295" cy="105" r="42"/><circle cx="105" cy="200" r="42"/><circle cx="200" cy="200" r="42"/><circle cx="295" cy="200" r="42"/></g>' +
+  '<g fill="#FAF3E2" opacity=".8"><ellipse cx="93" cy="92" rx="16" ry="10"/><ellipse cx="188" cy="92" rx="16" ry="10"/><ellipse cx="283" cy="92" rx="16" ry="10"/><ellipse cx="93" cy="187" rx="16" ry="10"/><ellipse cx="188" cy="187" rx="16" ry="10"/><ellipse cx="283" cy="187" rx="16" ry="10"/></g>' +
+  '<text x="200" y="290" text-anchor="middle" font-size="16" fill="#fff" opacity=".8">（デモ用イラスト・番重に並べた生地）</text></svg>');
 
-const PHOTO_PIZZA = svgUrl('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">' +
+const PHOTO_BAKED = svgUrl('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">' +
   '<rect width="400" height="300" fill="#5A4A3A"/>' +
-  '<circle cx="200" cy="150" r="125" fill="#C97B3D"/>' +
-  '<circle cx="200" cy="150" r="100" fill="#E8C87E"/>' +
-  '<circle cx="200" cy="150" r="98" fill="#D9603B" opacity=".85"/>' +
-  '<g fill="#FAF3E2"><circle cx="165" cy="120" r="22"/><circle cx="235" cy="135" r="20"/><circle cx="185" cy="185" r="21"/><circle cx="245" cy="190" r="16"/><circle cx="140" cy="165" r="15"/></g>' +
-  '<g fill="#4F6B3A"><ellipse cx="200" cy="150" rx="9" ry="5"/><ellipse cx="160" cy="140" rx="8" ry="4"/><ellipse cx="230" cy="165" rx="8" ry="4"/><ellipse cx="205" cy="115" rx="7" ry="4"/></g>' +
-  '<g fill="none" stroke="#A85A28" stroke-width="3" opacity=".6"><path d="M110 90 q10 -8 20 0"/><path d="M270 100 q10 -8 20 0"/><path d="M120 215 q10 8 20 0"/><path d="M275 205 q10 8 20 0"/></g>' +
-  '<text x="200" y="290" text-anchor="middle" font-size="16" fill="#fff" opacity=".8">（デモ用イラスト）</text></svg>');
+  '<rect x="70" y="120" width="260" height="130" rx="10" fill="#C98A3D"/>' +
+  '<path d="M70 130 Q90 70 140 92 Q180 58 220 92 Q265 62 300 96 Q330 110 330 132 Z" fill="#D89B4C"/>' +
+  '<path d="M70 130 Q90 78 140 98 Q180 66 220 98 Q265 70 300 102 Q330 116 330 134" fill="none" stroke="#A86A28" stroke-width="3" opacity=".6"/>' +
+  '<rect x="70" y="236" width="260" height="14" rx="6" fill="#A86A28"/>' +
+  '<text x="200" y="285" text-anchor="middle" font-size="16" fill="#fff" opacity=".8">（デモ用イラスト・焼き上がり）</text></svg>');
 
 function demoData() {
   const now = Date.now();
   const H = 3600000;
   const recs = [];
-  function add(batchId, batchName, stage, agoH, fields) {
+  function add(batchId, batchName, breadType, method, stage, agoH, fields) {
     recs.push(Object.assign({
-      batchId: batchId, batchName: batchName, stage: stage,
+      batchId: batchId, batchName: batchName, breadType: breadType, method: method, stage: stage,
       recordedAt: new Date(now - agoH * H).toISOString(),
       savedAt: new Date(now - agoH * H).toISOString(),
-      flourTemp: '', roomTemp: '', waterTemp: '', doughTemp: '', yeast: '', balls: '',
-      flourPizza: '', flourYume: '', water: '', salt: '', koji: '',
+      flourTemp: '', roomTemp: '', waterTemp: '', doughTemp: '',
+      flourStrong: '', flourSub: '', water: '', milk: '', sugar: '', salt: '', yeast: '',
+      butter: '', egg: '', oil: '', malt: '', koji: '',
+      doughWeight: '', pieceWeight: '', pieces: '', benchMin: '', riseMin: '', humidity: '',
+      ovenTemp: '', steamSec: '', bakeMin: '',
       ferment: '', quality: '', memo: '', photoId: '', staff: '', sizes: '', photoDataUrl: ''
     }, fields));
   }
-  // バッチA：フル記録（焼成済み・お手本）
-  add('BA', '9/5 仕込み', 'ビガ仕込み', 30, { flourPizza: 840, flourYume: 360, water: 540, flourTemp: 26.5, roomTemp: 29, waterTemp: 11, doughTemp: 20.8, yeast: 12, memo: '水温は氷水で11℃に調整。そぼろ状で止めた', staff: 'ももやん', photoDataUrl: PHOTO_BIGA });
-  add('BA', '9/5 仕込み', 'ビガ完成', 13, { roomTemp: 18, ferment: 3, memo: '甘い発酵香。割ると気泡細かい。ツンとした匂いなし', staff: 'ももやん', photoDataUrl: PHOTO_BIGA2 });
-  add('BA', '9/5 仕込み', '本捏ね', 12.5, { flourPizza: 1200, water: 1060, salt: 52, yeast: 12, koji: 24, roomTemp: 28, doughTemp: 23.5, memo: 'まとまり良好。ベタつきなし', staff: 'スタッフA' });
-  add('BA', '9/5 仕込み', '分割・丸め', 12, { dayNo: 1, doughWeight: 4108, ballWeight: 190, balls: 8, sizes: '62, 58, 65, 61', memo: '190gずつ。余り118gは試作用に。丸め直後の直径を4玉測定', staff: 'スタッフA', photoDataUrl: PHOTO_BALLS });
-  add('BA', '9/5 仕込み', '二次発酵', 8, { roomTemp: 26, ferment: 3, sizes: '43, 45, 44', memo: '高さ測定。フィンガーテストもOK', staff: 'スタッフA', photoDataUrl: PHOTO_BALLS });
-  add('BA', '9/5 仕込み', '焼成・結果', 7, { ovenTop: 395, ovenBottom: 460, bakeSec: 80, quality: 5, memo: 'コルニチョーネよく膨らんだ！高さ44mm前後が正解っぽい', staff: 'ももやん', photoDataUrl: PHOTO_PIZZA });
-  // バッチB：ビガ発酵中
-  add('BB', '9/6 仕込み', 'ビガ仕込み', 14, { flourTemp: 27, roomTemp: 30, waterTemp: 9, doughTemp: 21.2, yeast: 12, memo: '室温高め。水温を9℃まで下げた', staff: 'ももやん', photoDataUrl: PHOTO_BIGA });
-  // バッチC：仕込んだばかり
-  add('BC', '9/6 夜仕込み', 'ビガ仕込み', 2, { flourTemp: 26, roomTemp: 27, waterTemp: 12, doughTemp: 20.5, yeast: 12, staff: 'スタッフB' });
+
+  // バッチA：食パン・ストレート法（焼成まで終わったお手本）
+  add('BA', '12/6 食パン', '食パン', 'ストレート法', '本捏ね', 10,
+    { flourStrong: 1000, water: 620, milk: 100, sugar: 60, salt: 18, yeast: 25, butter: 50,
+      roomTemp: 21, doughTemp: 27.2, memo: '水温22℃で計算どおり。グルテン膜きれいに出た', staff: '石橋', photoDataUrl: PHOTO_DOUGH });
+  add('BA', '12/6 食パン', '食パン', 'ストレート法', '一次発酵', 8,
+    { roomTemp: 28, riseMin: 60, ferment: 3, memo: 'フィンガーテストOK。2.5倍', staff: '石橋', photoDataUrl: PHOTO_RISEN });
+  add('BA', '12/6 食パン', '食パン', 'ストレート法', '分割・丸め', 7.5,
+    { doughWeight: 1873, pieceWeight: 450, pieces: 4, benchMin: 20, memo: '450g×4本。余り73gは試作に', staff: '石橋', photoDataUrl: PHOTO_PIECES });
+  add('BA', '12/6 食パン', '食パン', 'ストレート法', '成形', 7,
+    { roomTemp: 22, memo: '俵成形→型に3つ山で詰めた', staff: '秋山' });
+  add('BA', '12/6 食パン', '食パン', 'ストレート法', '二次発酵', 5.5,
+    { roomTemp: 32, humidity: 80, riseMin: 55, ferment: 3, sizes: '43, 45, 44',
+      memo: '型の8分目まで。高さを3本測定', staff: '秋山', photoDataUrl: PHOTO_PIECES });
+  add('BA', '12/6 食パン', '食パン', 'ストレート法', '焼成・結果', 4.5,
+    { ovenTemp: 180, steamSec: 0, bakeMin: 28, quality: 5,
+      memo: '焼けたらすぐ型から出してショック。腰折れなし。高さ44mm前後が正解っぽい', staff: '石橋', photoDataUrl: PHOTO_BAKED });
+
+  // バッチB：バゲット・オーバーナイト（冷蔵で一次発酵中）
+  add('BB', '12/7 バゲット', 'バゲット', 'オーバーナイト', '本捏ね', 13,
+    { flourStrong: 1000, water: 720, salt: 20, yeast: 6, malt: 3,
+      roomTemp: 20, doughTemp: 23.8, memo: 'オートリーズ30分。捏ね上げ24℃狙いどおり', staff: '弥冨', photoDataUrl: PHOTO_DOUGH });
+
+  // バッチC：フォカッチャ・ポーリッシュ（種を仕込んだところ）
+  add('BC', '12/7 フォカッチャ', 'フォカッチャ', '中種・ポーリッシュ', '種仕込み', 2,
+    { flourStrong: 300, water: 300, yeast: 1, roomTemp: 22, doughTemp: 23.0,
+      memo: '粉の30%でポーリッシュ。明日の本捏ねで粉700・水480に減らす', staff: '古武家' });
+
   return recs;
 }
 
 // ---------- ご意見箱（業務ダッシュボードに集約） ----------
 // 既に動いているご意見箱のGASに相乗り。届いた意見はダッシュボードに表示される
 const FEEDBACK_URL = 'https://script.google.com/macros/s/AKfycbxfIp_fyisYQyXsy_oOL4q1gMRk9KExHjgtZQBv_HvSJbvMukINH8f7pmy8wUX0cChO/exec';
-const FEEDBACK_APP_NAME = 'ピザ生地育成アプリ';
+const FEEDBACK_APP_NAME = 'パン生地育成アプリ';
 const FB_KINDS = ['困っている', 'こうしてほしい', '不具合', 'その他'];
 let fbKind = FB_KINDS[0];
 

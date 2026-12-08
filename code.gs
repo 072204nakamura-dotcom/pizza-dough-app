@@ -241,7 +241,11 @@ function getSensorTemps_(noCache) {
       );
       const json = JSON.parse(res.getContentText());
       if (json.statusCode === 100 && json.body) {
-        temps[name] = { temp: json.body.temperature, humidity: json.body.humidity };
+        const b = json.body;
+        // 温度・湿度・電池が全部0のときは「ハブが温湿度計の電波を受け取れていない」状態。
+        // 本当の0℃ではないので、記録にも画面にも出さない
+        const dead = (b.temperature === 0 && b.humidity === 0 && b.battery === 0);
+        if (!dead) temps[name] = { temp: b.temperature, humidity: b.humidity };
       }
     } catch (err) {}
   }
@@ -256,6 +260,18 @@ function listSwitchBotDevices() {
     { headers: switchbotHeaders_(), muteHttpExceptions: true }
   );
   Logger.log(res.getContentText());
+}
+
+// 【点検用】センサーの生の応答を見る：この関数を選んで「実行」→ログに出る
+// temperature・humidity・battery が全部0なら、ハブが温湿度計の電波を受け取れていない
+function checkSensorStatus() {
+  for (const name in SENSOR_DEVICES) {
+    const res = UrlFetchApp.fetch(
+      'https://api.switch-bot.com/v1.1/devices/' + SENSOR_DEVICES[name] + '/status',
+      { headers: switchbotHeaders_(), muteHttpExceptions: true }
+    );
+    Logger.log(name + ' -> ' + res.getContentText());
+  }
 }
 
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ピザ生地育成アプリ 使い方</title>
+<title>パン生地育成アプリ 使い方</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
@@ -11,8 +11,8 @@
   :root {
     --bg: #F5F3EC; --card: #FFFFFF; --ink: #33302B; --ink-soft: #7A736A;
     --line: #E4E0D5; --primary: #4F6B3A; --primary-deep: #3D542C;
-    --st-biga-mix: #7A8B5E; --st-biga-done: #B8862F; --st-main: #9C5B21;
-    --st-divide: #6E5A8E; --st-rise: #3E7A6B; --st-bake: #B4452F;
+    --st-seed: #7A8B5E; --st-main: #9C5B21; --st-first: #B8862F;
+    --st-divide: #6E5A8E; --st-shape: #8A6E4B; --st-rise: #3E7A6B; --st-bake: #B4452F;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; scroll-padding-top: 12px; }
@@ -38,20 +38,16 @@
     background: var(--card); border: 1.5px solid var(--line); border-radius: 16px;
     padding: 16px; margin-top: 14px;
   }
-  h2 { font-size: 1.05rem; display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  h2 { font-size: 1.05rem; display: flex; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
   .chip { color: #fff; font-size: .72rem; border-radius: 12px; padding: 2px 10px; font-weight: 700; }
   ol { padding-left: 1.3em; }
   ol li { margin-bottom: 6px; }
   p + p, p + ol, ol + p { margin-top: 8px; }
-  .tip {
-    background: #EEF2E7; border-radius: 12px; padding: 10px 12px; margin-top: 10px; font-size: .9rem;
-  }
-  .warn {
-    background: #FBEFE9; border-radius: 12px; padding: 10px 12px; margin-top: 10px; font-size: .9rem; color: #7A2E18;
-  }
+  .tip { background: #EEF2E7; border-radius: 12px; padding: 10px 12px; margin-top: 10px; font-size: .9rem; }
+  .warn { background: #FBEFE9; border-radius: 12px; padding: 10px 12px; margin-top: 10px; font-size: .9rem; color: #7A2E18; }
   .formula {
-    font-size: 1.05rem; font-weight: 700; text-align: center; background: var(--bg);
-    border-radius: 12px; padding: 10px; margin: 8px 0;
+    font-size: 1rem; font-weight: 700; text-align: center; background: var(--bg);
+    border-radius: 12px; padding: 12px 10px; margin: 8px 0; line-height: 1.6;
   }
   .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 6px 0; font-size: .82rem; }
   .flow span.st { color: #fff; border-radius: 12px; padding: 3px 10px; font-weight: 700; }
@@ -66,14 +62,15 @@
 <div class="wrap">
 
 <header>
-  <h1>🍕 ピザ生地育成アプリ 使い方</h1>
-  <div class="sub">生地の仕込みから焼き上がりまでを、みんなで記録するアプリです</div>
+  <h1>🍞 パン生地育成アプリ 使い方</h1>
+  <div class="sub">仕込みから焼き上がりまでを、みんなで記録するアプリです</div>
   <a class="back" href="index.html">← アプリに戻る</a>
   <div class="toc">
-    <a href="#s1">全体の流れ</a><a href="#s2">ホーム画面</a><a href="#s3">ビガ仕込み</a>
-    <a href="#s4">ビガ完成</a><a href="#s5">本捏ね</a><a href="#s6">分割・丸め</a>
-    <a href="#s7">二次発酵</a><a href="#s8">焼成</a><a href="#s9">大きさを測る</a>
-    <a href="#s10">温度を見る</a><a href="#s11">困ったとき</a><a href="#s12">ご意見箱</a>
+    <a href="#s1">全体の流れ</a><a href="#s2">ホーム画面</a><a href="#s3">仕込みを始める</a>
+    <a href="#s4">本捏ね</a><a href="#s5">一次発酵</a><a href="#s6">分割・丸め</a>
+    <a href="#s7">成形</a><a href="#s8">二次発酵</a><a href="#s9">焼成</a>
+    <a href="#s10">大きさを測る</a><a href="#s11">温度を見る</a><a href="#s12">直す・消す</a>
+    <a href="#s13">困ったとき</a><a href="#s14">ご意見箱</a>
   </div>
 </header>
 
@@ -81,152 +78,161 @@
   <h2>1. 全体の流れ</h2>
   <p>1回の仕込み（＝1バッチ）ごとに、工程が進むたびに記録を足していきます。</p>
   <div class="flow">
-    <span class="st" style="background:var(--st-biga-mix)">ビガ仕込み</span><span class="arr">→</span>
-    <span class="st" style="background:var(--st-biga-done)">ビガ完成</span><span class="arr">→</span>
+    <span class="st" style="background:var(--st-seed)">種仕込み</span><span class="arr">→</span>
     <span class="st" style="background:var(--st-main)">本捏ね</span><span class="arr">→</span>
+    <span class="st" style="background:var(--st-first)">一次発酵</span><span class="arr">→</span>
     <span class="st" style="background:var(--st-divide)">分割・丸め</span><span class="arr">→</span>
+    <span class="st" style="background:var(--st-shape)">成形</span><span class="arr">→</span>
     <span class="st" style="background:var(--st-rise)">二次発酵</span><span class="arr">→</span>
     <span class="st" style="background:var(--st-bake)">焼成・結果</span>
   </div>
-  <p>本捏ねした生地は<b>塊のまま冷蔵庫</b>で保管し、<b>使う日にその日の分だけ</b>分割します。本捏ねの日が「分割1日目」、4日目まで使います。分割・二次発酵・焼成は、使う日ごとに記録してください。</p>
+  <p><b>種仕込みは「中種・ポーリッシュ」を選んだときだけ</b>出てきます。ストレート法とオーバーナイトは本捏ねから始まります。</p>
   <div class="tip">💡 全部の欄を埋めなくて大丈夫です。分かる欄だけ入れて保存してください。空欄があっても記録は残ります。</div>
 </section>
 
 <section id="s2">
   <h2>2. ホーム画面の見かた</h2>
   <ol>
-    <li><b>育成中の生地</b>：今進んでいるバッチがカードで並びます。6つの丸が工程で、色が付いているところまで記録済みです</li>
-    <li>カードをタップすると、そのバッチの<b>記録の一覧</b>が開きます</li>
+    <li><b>育成中の生地</b>：今進んでいるバッチがカードで並びます。丸が工程で、色が付いているところまで記録済みです</li>
+    <li>カードにはパンの種類と製法、仕込みからの経過時間が出ます。タップすると<b>記録の一覧</b>が開きます</li>
+    <li>分割した後は<b>「⏱ 分割から 1時間20分」</b>と経過時間が出続けます（焼成を記録すると消えます）</li>
     <li>右上の<b>「更新」</b>で、他の人が入れた記録も最新になります</li>
     <li>下のボタン：<b>🌡 温度グラフ</b>／<b>📖 生地の教科書</b>（困ったときのQ&Aと材料の効果）</li>
   </ol>
 </section>
 
 <section id="s3">
-  <h2><span class="chip" style="background:var(--st-biga-mix)">ビガ仕込み</span>新しい生地を始める</h2>
+  <h2>3. 新しい生地を仕込む</h2>
   <ol>
     <li>ホームの<b>「＋ 新しい生地を仕込む」</b>をタップ</li>
-    <li>バッチ名は「9/21 仕込み」のように自動で入ります（そのままでOK）</li>
-    <li>作る玉数が決まっていれば、<b>🎯 玉数から逆算</b>に玉数を入れると、ビガの粉・水・イーストが自動で計算されます（玉190g・余り100g込み）</li>
-    <li>いつも通りの量なら、配合は<b>最初から入っている数字のまま</b>でOK
+    <li><b>パンの種類</b>を選ぶ：食パン／バゲット／カンパーニュ／フォカッチャ／チャバタ／バンズ・ロールパン</li>
+    <li><b>製法</b>を選ぶ（種類を選ぶと、おすすめの製法が自動で入ります）
       <table>
-        <tr><td>ピッツァ用粉</td><td>840 g</td></tr>
-        <tr><td>ゆめちから</td><td>360 g</td></tr>
-        <tr><td>冷水</td><td>640 ml</td></tr>
-        <tr><td>生イースト</td><td>12 g</td></tr>
+        <tr><td>ストレート法</td><td>その日に捏ねて、その日に焼く</td></tr>
+        <tr><td>オーバーナイト</td><td>捏ねたあと冷蔵庫で一晩ねかせる</td></tr>
+        <tr><td>中種・ポーリッシュ</td><td>前日に種を仕込んでから本捏ねする</td></tr>
       </table>
     </li>
-    <li><b>粉温・水温・混ぜ上げ温度</b>を温度計で測って入れる（室温は自動で入ります）</li>
-    <li>写真を撮って、担当者の名前をタップして<b>「保存する」</b></li>
+    <li>バッチ名は「12/8 食パン」のように自動で入ります（そのままでOK）</li>
+    <li>工程と配合が自動で用意されるので、数字を確認して保存</li>
   </ol>
-  <p>仕込み水の温度は、毎回この式で決めます。</p>
-  <div class="formula">水の温度 ＝ 63 − 粉の温度 − 室温</div>
-  <p class="sub">例：粉27℃・室温30℃ → 63−27−30＝<b>6℃の水</b>。混ぜ上げが20〜21℃になれば正解です。</p>
-  <div class="warn">⚠️ ビガは<b>捏ねない</b>（そぼろ状で止める）・<b>密閉しない</b>。混ぜ上げ温度は発酵の安定にいちばん効くので、必ず測ってください。</div>
+  <div class="tip">💡 <b>🎯 個数から逆算</b>に「作りたい個数」を入れると、配合がまとめて計算されて入ります。例：食パンを6本 → 粉・水・砂糖・塩・イースト・バターが一気に6本分に。</div>
 </section>
 
 <section id="s4">
-  <h2><span class="chip" style="background:var(--st-biga-done)">ビガ完成</span>発酵の様子を残す</h2>
+  <h2><span class="chip" style="background:var(--st-main)">本捏ね</span></h2>
   <ol>
-    <li>ホームでバッチのカードをタップ →<b>「＋ この生地に記録を追加」</b></li>
-    <li>工程は次にやるものが自動で選ばれています</li>
-    <li><b>発酵具合</b>を5段階で選ぶ：<b class="g">3 がちょうど良い</b>。1・2は不足、4・5は行き過ぎ</li>
-    <li>メモに香り・気泡・手ざわりを書き、写真を撮って保存</li>
+    <li>材料欄は<b>パンの種類ごとに変わります</b>（食パンなら粉・水・牛乳・砂糖・塩・イースト・バター）</li>
+    <li>いつもの量ならそのまま。変えた日は数字を書き換えると、<b>加水率と塩分％がその場で表示</b>されます</li>
+    <li><b>捏ね上げ温度を必ず測って入れる</b>。発酵が安定するかどうかは、ここでほぼ決まります</li>
   </ol>
-  <div class="tip">💡 合格の目安は「甘い発酵の香り」＋「割ると中に細かい気泡」。ツンとくるアルコール臭は行き過ぎ、気泡が無く固いのは不足のサインです。</div>
+  <p>仕込み水の温度は、毎回この式で決めます。</p>
+  <div class="formula">水温 ＝ 目標の捏ね上げ温度 × 3 −（粉温 ＋ 室温 ＋ 8）</div>
+  <p class="sub">最後の8はミキサーの摩擦で上がる分。目標は食パン・バンズ27℃、ハード系24℃。<br>
+  例）目標27℃・粉28℃・室温30℃ → 81−66＝<b>15℃の水</b>（夏は氷水で作ります）</p>
+  <div class="warn">⚠️ バター・油脂は<b>生地がなめらかになってから最後に</b>入れます。最初から入れるとグルテンがつながりません。</div>
+  <div class="tip">🌱 種（中種・ポーリッシュ）を使う日は、画面に注意書きが出ます。<b>種に使った粉と水を引いた量</b>を入れてください。加水率は種の分も合わせて計算されます。</div>
 </section>
 
 <section id="s5">
-  <h2><span class="chip" style="background:var(--st-main)">本捏ね</span></h2>
+  <h2><span class="chip" style="background:var(--st-first)">一次発酵</span></h2>
   <ol>
-    <li>記録を追加 → 工程「本捏ね」</li>
-    <li>配合はビガの量に合わせて自動で入ります
-      <table>
-        <tr><td>ピッツァ用粉</td><td>1200 g</td></tr>
-        <tr><td>水</td><td>990 ml</td></tr>
-        <tr><td>塩</td><td>52 g</td></tr>
-        <tr><td>生イースト</td><td>12 g</td></tr>
-        <tr><td>米麹パウダー</td><td>12 g（<b>必ず本捏ねで入れる</b>）</td></tr>
-        <tr><td>オリーブオイル</td><td>60 g（<b>いちばん最後に</b>）</td></tr>
-      </table>
-    </li>
-    <li>量を変えた日は、その数字に書き換えてから保存（加水率・塩分％がその場で表示されます）</li>
-    <li>捏ね上げ温度を測って入れる</li>
+    <li>発酵が終わったら記録を追加 → 工程「一次発酵」</li>
+    <li>発酵時間（分）を入れる。室温は自動で入ります</li>
+    <li><b>発酵具合</b>を5段階で選ぶ：<b class="g">3 がちょうど良い</b>。1・2は不足、4・5は行き過ぎ</li>
+    <li>膨らんだ生地の写真を撮っておくと、次回の目安になります</li>
   </ol>
-  <div class="tip">💡 入れる順番：ビガ＋水＋イースト＋粉＋麹で捏ねる → まとまったら塩 → なめらかになったらオリーブオイルを2回に分けて。</div>
+  <div class="tip">💡 目安は<b>2〜2.5倍</b>。時間ではなく体積とフィンガーテストで見ます。指に粉をつけて差し込み、<b>穴がそのまま残れば</b>ちょうど良い、すぐ塞がれば不足、全体がしぼめば行き過ぎ。</div>
 </section>
 
 <section id="s6">
-  <h2><span class="chip" style="background:var(--st-divide)">分割・丸め</span>使う日ごとに</h2>
+  <h2><span class="chip" style="background:var(--st-divide)">分割・丸め</span></h2>
   <ol>
-    <li>その日使う分を切り出したら、記録を追加 → 工程「分割・丸め」</li>
-    <li><b>分割○日目</b>は本捏ねの日から自動で計算されます（本捏ね当日＝1日目）</li>
-    <li><b>残り生地量</b>も自動で入ります</li>
-    <li><b>この日取った玉数</b>を入れると、「残り約○玉ぶん」が表示されます</li>
+    <li>記録を追加 → 工程「分割・丸め」</li>
+    <li><b>総生地量</b>は本捏ねの記録から自動で入ります。<b>分割重量</b>もパンの種類の既定値が入ります</li>
+    <li>「🍞 1873g ÷ 450g ＝ 最大4個」と計算が出るので、実際に取った<b>個数</b>を入れる</li>
+    <li>ベンチタイム（分）もここに入れておくと、次回の参考になります</li>
     <li>番重に並べた写真を撮って保存</li>
   </ol>
-  <div class="tip">💡 残りの玉数が分かるので、「あと何枚焼けるか」「次のビガをいつ仕込むか」の目安になります。</div>
-  <div class="tip">⏱ 分割した<b>時刻は自動で記録</b>されます。保存したあとは、ホームのカードと二次発酵の画面に「分割2日目から 3時間20分」と<b>経過時間が出続ける</b>ので、焼きどきの目安にしてください。</div>
+  <div class="tip">⏱ 保存すると、ホームと二次発酵の画面に<b>「分割から○時間○分」</b>と経過時間が出続けます。</div>
 </section>
 
 <section id="s7">
-  <h2><span class="chip" style="background:var(--st-rise)">二次発酵</span></h2>
+  <h2><span class="chip" style="background:var(--st-shape)">成形</span></h2>
   <ol>
-    <li>焼く前に、記録を追加 → 工程「二次発酵」</li>
-    <li><b>発酵具合</b>を5段階で（3がちょうど良い）</li>
-    <li>できれば真横から写真を撮り、<a href="#s9">高さを測る</a></li>
+    <li>成形したら記録を追加 → 工程「成形」</li>
+    <li>メモに成形の仕方を書いておく（例：俵成形→型に3つ山、ナマコ形、とじ目しっかり）</li>
+    <li>写真を1枚撮っておくと、同じ形を再現しやすくなります</li>
   </ol>
-  <div class="tip">💡 フィンガーテスト：指に粉をつけて側面を軽く押す。跡が<b>ゆっくり半分戻る</b>＝ちょうど良い／すぐ戻る＝まだ早い／戻らない＝行き過ぎ。</div>
 </section>
 
 <section id="s8">
-  <h2><span class="chip" style="background:var(--st-bake)">焼成・結果</span></h2>
+  <h2><span class="chip" style="background:var(--st-rise)">二次発酵（ホイロ）</span></h2>
   <ol>
-    <li>焼いたら、記録を追加 → 工程「焼成・結果」</li>
-    <li>窯の設定（上火・下火・焼成時間）を、実際に焼いた数字に合わせる</li>
-    <li><b>仕上がり評価</b>を★1〜5で</li>
-    <li>メモに「耳の柔らかさ」「底の焼き色」「15分後の食感」などを書く</li>
+    <li>焼く直前に記録を追加 → 工程「二次発酵」</li>
+    <li>室温・湿度・発酵時間を入れ、<b>発酵具合</b>を5段階で</li>
+    <li>できれば<b>真横から写真</b>を撮り、<a href="#s10">高さを測る</a></li>
   </ol>
-  <div class="tip">💡 ★の評価がいちばん大事なデータです。何℃で何時間発酵した生地が★5だったか、あとで比べられるようになります。</div>
+  <div class="tip">💡 目安は食パンなら型の8分目、その他は1.8〜2倍。側面を軽く押して、跡が<b>ゆっくり半分戻る</b>くらいが焼きどきです。</div>
 </section>
 
 <section id="s9">
-  <h2>📏 写真で大きさを測る</h2>
-  <p>番重がいっしょに写っていれば、写真から玉の直径や高さが測れます。</p>
+  <h2><span class="chip" style="background:var(--st-bake)">焼成・結果</span></h2>
   <ol>
-    <li>記録の写真を撮ったあと<b>「📏 写真から生地のサイズを測る」</b>をタップ</li>
-    <li>下のボタンで基準を選ぶ：<b>番重の高さ65mm／縦300mm／横500mm</b></li>
-    <li>写真の番重の<b>両端を2回タップ</b>（高さなら縁の上と下）</li>
-    <li>次に<b>生地の両端を2回タップ</b> → mmが表示されます。何玉でも続けて測れます</li>
-    <li>「測定を確定」→ 保存</li>
+    <li>焼いたら記録を追加 → 工程「焼成・結果」</li>
+    <li>スチコンの<b>庫内温度・スチーム秒・焼成時間</b>を、実際に焼いた数字に合わせる（パンの種類ごとの目安が入っています）</li>
+    <li><b>仕上がり評価</b>を★1〜5で</li>
+    <li>メモに「クラムの詰まり」「皮の厚さ」「腰折れの有無」「翌日の状態」などを書く</li>
   </ol>
-  <div class="tip">💡 直径は<b>真上から</b>、高さは<b>真横から</b>撮影。斜めから撮ると数mmずれます。</div>
+  <div class="tip">💡 ★の評価がいちばん大事なデータです。何℃で何分発酵させた生地が★5だったか、あとから比べられるようになります。</div>
 </section>
 
 <section id="s10">
+  <h2>📏 写真で大きさを測る</h2>
+  <p>番重がいっしょに写っていれば、写真から生地の大きさや高さが測れます。</p>
+  <ol>
+    <li>写真を撮ったあと<b>「📏 写真から生地のサイズを測る」</b>をタップ</li>
+    <li>下のボタンで基準を選ぶ：<b>番重の高さ65mm／縦300mm／横500mm</b>（定規で測ったmmを直接入れることもできます）</li>
+    <li>写真の<b>番重の両端を2回タップ</b>（高さなら縁の上と下）</li>
+    <li>次に<b>生地の両端を2回タップ</b> → mmが表示されます。いくつでも続けて測れます</li>
+    <li>「測定を確定」→ 保存</li>
+  </ol>
+  <div class="tip">💡 大きさは<b>真上から</b>、高さは<b>真横から</b>撮影。斜めから撮ると数mmずれます。</div>
+</section>
+
+<section id="s11">
   <h2>🌡 温度を見る</h2>
-  <p>ビガ置き場・番重ラック・冷蔵庫の3か所に温度計があり、<b>15分ごとに自動で記録</b>されています。</p>
+  <p>発酵置き場・番重ラック・冷蔵庫の3か所に温度計があり、<b>15分ごとに自動で記録</b>されています。</p>
   <ol>
     <li>記録を入れるとき、<b>室温は自動で入ります</b>。別の場所の温度にしたいときは「📡 センサー現在値」のボタンをタップ</li>
-    <li>バッチを開くと<b>「この生地が過ごした温度」</b>に、ビガ発酵中・冷蔵保管中・二次発酵中の平均・最低・最高が出ます</li>
+    <li>バッチを開くと<b>「この生地が過ごした温度」</b>に、種の発酵中・一次発酵中・成形〜二次発酵中の平均・最低・最高が出ます</li>
     <li>ホームの<b>「🌡 温度グラフを見る」</b>で、始まりと終わりの時刻を入れると、その間の温度がグラフで見られます</li>
   </ol>
   <div class="tip">💡 「振れ幅」が大きい日は生地が暴れやすい日です。夜中に温度が上がっていないか、グラフで確認できます。</div>
 </section>
 
-<section id="s11">
+<section id="s12">
+  <h2>✏️ 記録を直す・消す</h2>
+  <ol>
+    <li>直したい記録の下の<b>「✏️ この記録を直す」</b>をタップ</li>
+    <li>元の数字が入った状態で開くので、間違えたところだけ書き換えて<b>「直して保存」</b></li>
+    <li>写真を撮り直せば差し替わります（撮らなければ元の写真のまま）</li>
+    <li>間違えて2つ作ってしまったときは、いらないほうを開いて<b>「🗑 この記録を消す」</b>。消すと元に戻せないので、残すほうを確かめてから</li>
+  </ol>
+</section>
+
+<section id="s13">
   <h2>🆘 困ったとき</h2>
   <table>
     <tr><td>保存したのに出てこない</td><td>反映まで数秒かかります。少し待って右上の<b>「更新」</b>。<b>保存を2回押さない</b>でください（同じ記録が2つできます）</td></tr>
-    <tr><td>数字を間違えた</td><td>その記録の下の<b>「✏️ この記録を直す」</b>をタップ → 数字を直して<b>「直して保存」</b>。写真やメモも直せます</td></tr>
-    <tr><td>同じ記録を2つ作った</td><td>いらないほうを開いて「✏️ この記録を直す」→ 下の<b>「🗑 この記録を消す」</b>。消すと元に戻せないので、残すほうを確かめてから</td></tr>
+    <tr><td>材料欄が思っていたのと違う</td><td>パンの種類で欄が変わります。新しい生地を仕込むときに種類を選び直してください</td></tr>
     <tr><td>室温が入らない</td><td>温度計の電波が届いていないことがあります。手で入れてOK</td></tr>
-    <tr><td>生地のことで迷った</td><td>ホームの<b>📖 生地の教科書</b>に、硬い・縮む・ベタつく・発酵の見極めなどのQ&Aがあります</td></tr>
+    <tr><td>生地のことで迷った</td><td>ホームの<b>📖 生地の教科書</b>に、膨らまない・硬い・ベタつく・発酵の見極め・スチコンのコツなどのQ&Aがあります</td></tr>
     <tr><td>練習したい</td><td><a href="demo.html">デモ画面</a>は自由に触ってOK。保存しても本番には残りません</td></tr>
   </table>
 </section>
 
-<section id="s12">
+<section id="s14">
   <h2>💬 ご意見箱</h2>
   <p>アプリ上部の<b>「💬 ご意見箱」</b>から、使いにくいところ・分からないところ・「こうなれば便利」を送れます。</p>
   <ol>
